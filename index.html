@@ -839,12 +839,44 @@
       border-top: 1px solid var(--line);
     }
 
+    button.archive-row {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 8px;
+      border-radius: 10px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    button.archive-row:hover {
+      background: var(--mist);
+      transform: translateX(4px);
+    }
+
+    button.archive-row:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
     .archive-row {
       display: flex;
       flex-direction: column;
       gap: 6px;
       padding: 18px 4px;
       border-bottom: 1px solid var(--line);
+    }
+
+    .archive-open {
+      font-size: 0.84rem;
+      color: var(--sage);
+      font-weight: 600;
+      margin-top: 2px;
     }
 
     .archive-top {
@@ -1857,28 +1889,31 @@
         </div>
       </article>
 
-      <div class="archive-list">
-        <div class="archive-row">
+      <div class="archive-list" aria-label="아카이브 서가">
+        <button class="archive-row" type="button" data-shelf="0">
           <div class="archive-top">
             <span class="archive-name">에세이 &amp; 노트 모음</span>
-            <span class="archive-tag">기록</span>
+            <span class="archive-tag">기록 · 3편</span>
           </div>
-          <p class="archive-summary">짧은 메모와 긴 글을 주제별로 정리해 두는 서가입니다.</p>
-        </div>
-        <div class="archive-row">
+          <p class="archive-summary">짧은 메모와 긴 글을 주제별로 정리해 두는 서가입니다. (사유 노트 · AI 학습 단상 · 교육 일지)</p>
+          <span class="archive-open">서가 열어 보기 →</span>
+        </button>
+        <button class="archive-row" type="button" data-shelf="1">
           <div class="archive-top">
             <span class="archive-name">프로젝트와 실험</span>
-            <span class="archive-tag">작업</span>
+            <span class="archive-tag">작업 · 3건</span>
           </div>
-          <p class="archive-summary">직접 만들고 시도해 본 작은 결과물들을 차곡차곡 기록합니다.</p>
-        </div>
-        <div class="archive-row">
+          <p class="archive-summary">직접 만들고 시도해 본 작은 결과물들을 차곡차곡 기록합니다. (Deepthinking · AI_Research_Lab · 인터랙티브 정원)</p>
+          <span class="archive-open">서가 열어 보기 →</span>
+        </button>
+        <button class="archive-row" type="button" data-shelf="2">
           <div class="archive-top">
             <span class="archive-name">좋아하는 책과 영감</span>
-            <span class="archive-tag">수집</span>
+            <span class="archive-tag">수집 · 3선</span>
           </div>
-          <p class="archive-summary">깊은 생각을 열어 주었던 책, 전시, 사진, 음악의 목록을 남깁니다.</p>
-        </div>
+          <p class="archive-summary">깊은 생각을 열어 주었던 주제, 영국식 정원 무드, 참고 강의 채널과 자료 목록을 남깁니다.</p>
+          <span class="archive-open">서가 열어 보기 →</span>
+        </button>
       </div>
     </section>
 
@@ -2508,6 +2543,85 @@
         agentCards.forEach((c, i) => c.classList.toggle("active", i === idx));
         if (agentOutputLabel) agentOutputLabel.textContent = sim.label;
         if (agentOutputText) agentOutputText.textContent = sim.text;
+      });
+    });
+
+    // Archive Shelf Modal Data (3 interactive shelves)
+    const shelfData = [
+      {
+        meta: "아카이브 서가 · 에세이 & 노트 모음",
+        title: "에세이 & 노트 모음 (기록 · 3편)",
+        html: `
+          <div class="modal-section">
+            <h4>01. AI를 배우는 것이 아니라, AI로 배우는 일</h4>
+            <p>2026.12.22 · 연구 메모</p>
+            <p>기능을 암기하는 수업은 금방 낡지만, 스스로 질문하고 AI의 피드백을 판단·수정해 보는 연습은 어떤 도구가 바뀌어도 남습니다. 오늘 R001 연구계획서 v2에서 붙잡은 핵심 문장입니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>02. 사진 한 장에서 홈페이지 하나가 태어나는 순간</h4>
+            <p>2026.12.22 · 실습 기록</p>
+            <p>좋아하는 영국식 정원 사진 한 장의 색감(세이지 그린·로즈 핑크·크림슨·라벤더)을 뽑아내어 나만의 공간 <strong>Deepthinking</strong>으로 옮기는 과정은 생각보다 훨씬 설레는 일이었습니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>03. 완벽하지 않아도 먼저 띄워 보는 용기</h4>
+            <p>2026.12.22 · 단상</p>
+            <p>머릿속에서만 다듬던 아이디어를 오늘 처음 GitHub Pages에 공개했습니다. 조금씩 고치고 채워 가며 계절처럼 자라나는 기록 공간으로 가꾸어 가려 합니다.</p>
+          </div>
+        `
+      },
+      {
+        meta: "아카이브 서가 · 프로젝트와 실험",
+        title: "프로젝트와 실험 (작업 · 3건)",
+        html: `
+          <div class="modal-section">
+            <h4>01. Deepthinking 개인 홈페이지 &amp; GitHub Pages 배포</h4>
+            <p>상태: 공개 운영 중 · <a href="https://thinking-sys.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">thinking-sys.github.io</a></p>
+            <p>영국식 정원 테마, 소년·소녀 피크닉 배너, 낮·밤 반딧불 모드 전환, 꽃잎 클릭 효과, 정원 사운드스케이프까지 직접 결합한 인터랙티브 개인 공간입니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>02. AI_Research_Lab · R001 (v1 → v8) 멀티 에이전트 연구 시스템</h4>
+            <p>상태: 공개 요약본 수록 (비공개 원본 저장소 보호)</p>
+            <p>Research Director와 4개 전문 Subagent를 활용해 연구계획서 v8, 요구 조사 도구 v4, 동의서 초안 v2, 국내외 26편 문헌 보고서까지 단계별로 산출했습니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>03. 실시간 AI 연구 과정 타임라인 &amp; 에이전트 체험 UI</h4>
+            <p>상태: 본 페이지 아카이브 섹션 탑재</p>
+            <p>정적인 문서를 넘어 방문자가 직접 v1→v8 자동 재생과 에이전트 역할 시뮬레이션을 눌러 볼 수 있도록 구현한 인터랙티브 실험입니다.</p>
+          </div>
+        `
+      },
+      {
+        meta: "아카이브 서가 · 좋아하는 책과 영감",
+        title: "좋아하는 책과 영감 (수집 · 3선)",
+        html: `
+          <div class="modal-section">
+            <h4>01. 영국식 정원 팔레트 &amp; 피크닉 무드</h4>
+            <p>색감 영감: 세이지 그린(#4A634D) · 더스티 로즈(#C9889A) · 크림슨 로즈(#8F3343) · 라벤더(#6F6096)</p>
+            <p>서두르지 않는 사유와 계절의 흐름을 닮은 정원 이미지를 홈페이지 전체 디자인의 출발점으로 삼았습니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>02. AI 활용 교육 &amp; 업무혁신 인사이트</h4>
+            <p>참고 채널: <a href="https://www.youtube.com/@%EC%8A%B9%EB%A6%AC-m8l" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">차승희 교수님 유튜브 (@승리-m8l)</a> · <a href="https://seunghui.com/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">공식 홈페이지</a></p>
+            <p>오늘 특강에서 배운 실습 중심 AI 활용 아이디어와, 실제 결과물로 바로 연결하는 워크플로우를 계속 수집하고 있습니다.</p>
+          </div>
+          <div class="modal-section">
+            <h4>03. 앞으로 채워 갈 독서·전시 서가</h4>
+            <p>평생교육, 교수설계, 인간과 AI의 협업, 느린 사유에 관한 책과 전시 기록을 이 서가에 한 권씩 더해 갈 예정입니다.</p>
+          </div>
+        `
+      }
+    ];
+
+    document.querySelectorAll("[data-shelf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.shelf);
+        const item = shelfData[idx];
+        if (!item) return;
+        modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>${item.meta}</span>`;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = item.html;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
       });
     });
   </script>
