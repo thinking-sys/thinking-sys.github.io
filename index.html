@@ -136,43 +136,319 @@
       padding: 0 20px;
     }
 
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #4a634d, #b86b7d, #8f3241, #655b8f);
+      z-index: 90;
+      transition: width 0.1s linear;
+    }
+
+    /* Firefly Night Mode */
+    body.night-mode {
+      --bg: #121a16;
+      --surface: #1b2520;
+      --mist: #222f28;
+      --line: #32443a;
+      --ink: #f3efe6;
+      --ink-soft: #b8c2ba;
+      --sage: #8bb08f;
+      --shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    body.night-mode .site-header {
+      background: rgba(18, 26, 22, 0.86);
+      border-bottom-color: rgba(50, 68, 58, 0.85);
+    }
+
+    body.night-mode .hero-img {
+      filter: brightness(0.58) saturate(1.1) contrast(1.08);
+    }
+
+    body.night-mode .hero-scrim {
+      background: linear-gradient(
+        135deg,
+        rgba(10, 18, 14, 0.86) 0%,
+        rgba(12, 20, 24, 0.48) 52%,
+        rgba(16, 20, 32, 0.34) 100%
+      );
+    }
+
+    .firefly {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffe998;
+      box-shadow: 0 0 12px 4px rgba(255, 226, 120, 0.85), 0 0 24px 8px rgba(255, 200, 90, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    body.night-mode .firefly {
+      opacity: 1;
+      animation: fireflyFloat 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes fireflyFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0.45; }
+      50%  { transform: translate3d(26px, -32px, 0) scale(1.25); opacity: 1; }
+      100% { transform: translate3d(-18px, -12px, 0) scale(0.85); opacity: 0.55; }
+    }
+
+    .fx-controls {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .fx-chip {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(251, 248, 242, 0.2);
+      border: 1px solid rgba(251, 248, 242, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fbf8f2;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .fx-chip:hover {
+      background: rgba(251, 248, 242, 0.32);
+    }
+
+    .fx-chip:active {
+      transform: scale(0.95);
+    }
+
+    /* Click petal burst */
+    .burst-petal {
+      position: fixed;
+      width: 10px;
+      height: 7px;
+      border-radius: 70% 30% 70% 30%;
+      pointer-events: none;
+      z-index: 95;
+      animation: burstOut 900ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes burstOut {
+      0% { transform: translate(-50%, -50%) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Smooth section reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body {
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+
     .hero {
       position: relative;
       border-radius: 26px;
       overflow: hidden;
-      min-height: 430px;
+      min-height: 460px;
       box-shadow: var(--shadow);
       background: #2b3a2e;
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
     }
 
     .hero-img {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -2%;
+      width: 104%;
+      height: 104%;
       object-fit: cover;
-      object-position: center 48%;
-      transform: scale(1.01);
+      object-position: center 62%;
+      animation: gardenBreeze 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes gardenBreeze {
+      0% { transform: scale(1.02) translate3d(-0.6%, 0.2%, 0); }
+      50% { transform: scale(1.045) translate3d(0.4%, -0.4%, 0); }
+      100% { transform: scale(1.025) translate3d(0.8%, 0.3%, 0); }
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        to top,
-        rgba(22, 31, 24, 0.82) 0%,
-        rgba(22, 31, 24, 0.42) 48%,
-        rgba(22, 31, 24, 0.12) 100%
+        135deg,
+        rgba(22, 31, 24, 0.78) 0%,
+        rgba(22, 31, 24, 0.42) 44%,
+        rgba(22, 31, 24, 0.08) 78%,
+        rgba(22, 31, 24, 0.06) 100%
       );
+      z-index: 1;
+    }
+
+    /* Animated garden layer: swaying flowers, petals, butterflies */
+    .garden-fx {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sway-cluster {
+      position: absolute;
+      bottom: -8px;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 6px 10px rgba(20, 30, 22, 0.18));
+    }
+
+    .sway-right {
+      right: -12px;
+      width: 150px;
+      animation: flowerSway 5.6s ease-in-out infinite;
+    }
+
+    .sway-left {
+      left: -18px;
+      width: 118px;
+      animation: flowerSwayAlt 6.4s ease-in-out infinite;
+    }
+
+    @keyframes flowerSway {
+      0%, 100% { transform: rotate(-2.4deg) translateY(0); }
+      50% { transform: rotate(2.8deg) translateY(-3px); }
+    }
+
+    @keyframes flowerSwayAlt {
+      0%, 100% { transform: rotate(2deg) translateY(0); }
+      50% { transform: rotate(-2.6deg) translateY(-2px); }
+    }
+
+    .butterfly {
+      position: absolute;
+      width: 34px;
+      height: 28px;
+      transform-origin: center;
+      will-change: transform;
+      filter: drop-shadow(0 3px 6px rgba(20, 28, 22, 0.22));
+    }
+
+    .butterfly-wing {
+      transform-origin: center;
+      animation: wingFlap 0.22s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlap {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0.32); }
+    }
+
+    .bf-1 {
+      top: 52%;
+      left: 16%;
+      animation: flightOne 15s ease-in-out infinite;
+    }
+
+    .bf-2 {
+      top: 34%;
+      left: 62%;
+      width: 28px;
+      height: 23px;
+      animation: flightTwo 18s ease-in-out infinite;
+    }
+
+    .bf-3 {
+      top: 68%;
+      left: 48%;
+      width: 26px;
+      height: 21px;
+      animation: flightThree 13s ease-in-out infinite;
+    }
+
+    @keyframes flightOne {
+      0%   { transform: translate3d(0, 0, 0) rotate(8deg); }
+      20%  { transform: translate3d(90px, -42px, 0) rotate(-6deg); }
+      42%  { transform: translate3d(185px, 12px, 0) rotate(10deg); }
+      68%  { transform: translate3d(110px, -68px, 0) rotate(-10deg); }
+      85%  { transform: translate3d(28px, -18px, 0) rotate(-4deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(8deg); }
+    }
+
+    @keyframes flightTwo {
+      0%   { transform: translate3d(0, 0, 0) rotate(-10deg); }
+      25%  { transform: translate3d(-85px, 44px, 0) rotate(-14deg); }
+      50%  { transform: translate3d(-165px, -18px, 0) rotate(6deg); }
+      75%  { transform: translate3d(-60px, -48px, 0) rotate(12deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(-10deg); }
+    }
+
+    @keyframes flightThree {
+      0%   { transform: translate3d(0, 0, 0) rotate(5deg); }
+      30%  { transform: translate3d(70px, -55px, 0) rotate(-8deg); }
+      62%  { transform: translate3d(-55px, -85px, 0) rotate(-12deg); }
+      85%  { transform: translate3d(-25px, -25px, 0) rotate(6deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+    }
+
+    .petal {
+      position: absolute;
+      top: -16px;
+      border-radius: 70% 30% 70% 30%;
+      opacity: 0.78;
+      animation: petalDrift linear infinite;
+      will-change: transform, opacity;
+    }
+
+    .p1 { left: 14%; width: 10px; height: 7px; background: #f3c4cf; animation-duration: 11s; animation-delay: 0s; }
+    .p2 { left: 32%; width: 8px; height: 6px; background: #f8dde4; animation-duration: 13s; animation-delay: 2.5s; }
+    .p3 { left: 56%; width: 11px; height: 7px; background: #e9a8b8; animation-duration: 10s; animation-delay: 1s; }
+    .p4 { left: 74%; width: 9px; height: 6px; background: #d6cceb; animation-duration: 14s; animation-delay: 4s; }
+    .p5 { left: 86%; width: 8px; height: 6px; background: #f5ccd6; animation-duration: 12s; animation-delay: 6s; }
+    .p6 { left: 42%; width: 9px; height: 6px; background: #e5b7c3; animation-duration: 15s; animation-delay: 7.5s; }
+
+    @keyframes petalDrift {
+      0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      12%  { opacity: 0.85; }
+      50%  { transform: translate3d(-48px, 230px, 0) rotate(145deg); opacity: 0.78; }
+      88%  { opacity: 0.65; }
+      100% { transform: translate3d(-96px, 520px, 0) rotate(310deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-img, .sway-cluster, .butterfly, .butterfly-wing, .petal {
+        animation: none !important;
+      }
     }
 
     .hero-content {
       position: relative;
-      z-index: 2;
-      padding: 36px 28px 34px;
-      max-width: 640px;
+      z-index: 3;
+      padding: 28px 24px 24px;
+      max-width: 560px;
       color: #fbf8f2;
     }
 
@@ -677,11 +953,25 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 14px;
+      padding: 13px 15px;
+      min-height: 48px;
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--line);
       font-size: 0.9rem;
+      width: 100%;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .deliverable-item:hover {
+      background: var(--mist);
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+
+    .deliverable-item:active {
+      transform: scale(0.99);
     }
 
     .deliverable-name {
@@ -691,8 +981,9 @@
 
     .deliverable-file {
       font-size: 0.8rem;
-      color: var(--ink-soft);
+      color: var(--sage);
       white-space: nowrap;
+      font-weight: 500;
     }
 
     .btn-sage {
@@ -883,11 +1174,11 @@
       }
 
       .hero {
-        min-height: 500px;
+        min-height: 540px;
       }
 
       .hero-content {
-        padding: 48px 44px;
+        padding: 40px 42px;
       }
 
       .review-card {
@@ -937,6 +1228,7 @@
   </style>
 </head>
 <body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand">Deepthinking</a>
@@ -953,8 +1245,89 @@
   <main id="top">
     <div class="hero-wrap">
       <section class="hero" aria-label="메인 배너">
-        <img class="hero-img" src="hero-garden.png" alt="분홍 장미와 붉은 장미, 보라색 라벤더가 어우러진 영국식 정원" />
+        <img class="hero-img" src="hero-garden.png" alt="분홍 장미와 붉은 장미, 라벤더가 어우러진 영국식 정원에서 소풍을 즐기는 소년과 소녀" />
         <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="fx-controls">
+          <button class="fx-chip" type="button" id="bloomBtn" aria-label="꽃잎 날리기">꽃잎 날리기</button>
+          <button class="fx-chip" type="button" id="modeBtn" aria-label="밤의 정원으로 전환">밤의 정원</button>
+        </div>
+
+        <div class="garden-fx" aria-hidden="true">
+          <!-- Glowing fireflies (appear in night mode) -->
+          <span class="firefly" style="top:38%; left:22%; animation-delay:0s;"></span>
+          <span class="firefly" style="top:62%; left:34%; animation-delay:1.2s;"></span>
+          <span class="firefly" style="top:46%; left:54%; animation-delay:0.6s;"></span>
+          <span class="firefly" style="top:70%; left:68%; animation-delay:2.1s;"></span>
+          <span class="firefly" style="top:32%; left:76%; animation-delay:1.7s;"></span>
+          <span class="firefly" style="top:58%; left:84%; animation-delay:2.8s;"></span>
+          <span class="firefly" style="top:76%; left:44%; animation-delay:0.9s;"></span>
+          <span class="firefly" style="top:28%; left:40%; animation-delay:3.2s;"></span>
+
+          <!-- Drifting rose petals -->
+          <span class="petal p1"></span>
+          <span class="petal p2"></span>
+          <span class="petal p3"></span>
+          <span class="petal p4"></span>
+          <span class="petal p5"></span>
+          <span class="petal p6"></span>
+
+          <!-- Fluttering butterflies -->
+          <svg class="butterfly bf-1" viewBox="0 0 40 32" fill="none">
+            <g class="butterfly-wing">
+              <ellipse cx="12" cy="12" rx="10" ry="8" fill="#fbf3e8" opacity="0.95" transform="rotate(-24 12 12)" />
+              <ellipse cx="13" cy="21" rx="7" ry="5.5" fill="#f3c4cf" opacity="0.92" transform="rotate(18 13 21)" />
+              <ellipse cx="28" cy="12" rx="10" ry="8" fill="#fbf3e8" opacity="0.95" transform="rotate(24 28 12)" />
+              <ellipse cx="27" cy="21" rx="7" ry="5.5" fill="#f3c4cf" opacity="0.92" transform="rotate(-18 27 21)" />
+            </g>
+            <rect x="19" y="8" width="2" height="16" rx="1" fill="#3a2f2a" />
+          </svg>
+
+          <svg class="butterfly bf-2" viewBox="0 0 40 32" fill="none">
+            <g class="butterfly-wing">
+              <ellipse cx="12" cy="12" rx="10" ry="8" fill="#e6dff6" opacity="0.94" transform="rotate(-24 12 12)" />
+              <ellipse cx="13" cy="21" rx="7" ry="5.5" fill="#b7a7df" opacity="0.92" transform="rotate(18 13 21)" />
+              <ellipse cx="28" cy="12" rx="10" ry="8" fill="#e6dff6" opacity="0.94" transform="rotate(24 28 12)" />
+              <ellipse cx="27" cy="21" rx="7" ry="5.5" fill="#b7a7df" opacity="0.92" transform="rotate(-18 27 21)" />
+            </g>
+            <rect x="19" y="8" width="2" height="16" rx="1" fill="#2e2a38" />
+          </svg>
+
+          <svg class="butterfly bf-3" viewBox="0 0 40 32" fill="none">
+            <g class="butterfly-wing">
+              <ellipse cx="12" cy="12" rx="10" ry="8" fill="#fff6da" opacity="0.94" transform="rotate(-24 12 12)" />
+              <ellipse cx="13" cy="21" rx="7" ry="5.5" fill="#f5d98a" opacity="0.92" transform="rotate(18 13 21)" />
+              <ellipse cx="28" cy="12" rx="10" ry="8" fill="#fff6da" opacity="0.94" transform="rotate(24 28 12)" />
+              <ellipse cx="27" cy="21" rx="7" ry="5.5" fill="#f5d98a" opacity="0.92" transform="rotate(-18 27 21)" />
+            </g>
+            <rect x="19" y="8" width="2" height="16" rx="1" fill="#3f3622" />
+          </svg>
+
+          <!-- Foreground swaying flowers -->
+          <svg class="sway-cluster sway-left" viewBox="0 0 120 150" fill="none">
+            <path d="M40 150 C36 112, 34 78, 28 42" stroke="#3c5a3e" stroke-width="4" stroke-linecap="round" />
+            <path d="M58 150 C62 115, 68 85, 76 58" stroke="#466847" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="26" cy="38" r="14" fill="#d98c9f" />
+            <circle cx="26" cy="38" r="7" fill="#f6d5de" />
+            <circle cx="78" cy="54" r="11" fill="#8f3241" />
+            <circle cx="78" cy="54" r="5" fill="#d36879" />
+            <ellipse cx="48" cy="96" rx="14" ry="7" fill="#4f7051" transform="rotate(-32 48 96)" />
+          </svg>
+
+          <svg class="sway-cluster sway-right" viewBox="0 0 150 175" fill="none">
+            <path d="M98 175 C94 128, 92 84, 86 38" stroke="#38543a" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M74 175 C70 138, 60 104, 48 70" stroke="#496a4b" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M118 175 C122 140, 128 110, 134 80" stroke="#405d42" stroke-width="3.5" stroke-linecap="round" />
+            <ellipse cx="86" cy="32" rx="9" ry="18" fill="#776ca3" />
+            <ellipse cx="86" cy="56" rx="10" ry="14" fill="#655b8f" />
+            <circle cx="48" cy="68" r="15" fill="#e69eb0" />
+            <circle cx="48" cy="68" r="7" fill="#fae2e8" />
+            <circle cx="134" cy="78" r="12" fill="#9c3848" />
+            <circle cx="134" cy="78" r="5.5" fill="#dd7383" />
+            <ellipse cx="102" cy="118" rx="16" ry="7" fill="#4c6e4e" transform="rotate(28 102 118)" />
+          </svg>
+        </div>
+
         <div class="hero-content">
           <h1 class="hero-title">Deepthinking</h1>
           <p class="hero-subtitle">
@@ -1158,30 +1531,30 @@
         </div>
 
         <div class="deliverable-grid" aria-label="산출 결과물 목록">
-          <div class="deliverable-item">
+          <button class="deliverable-item" type="button" data-deliverable="0">
             <span class="deliverable-name">연구 계획서 초안 (v8)</span>
-            <span class="deliverable-file">00_Research_Plan</span>
-          </div>
-          <div class="deliverable-item">
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
+          <button class="deliverable-item" type="button" data-deliverable="1">
             <span class="deliverable-name">요구 조사 도구 초안 (v4)</span>
-            <span class="deliverable-file">00_Research_Plan</span>
-          </div>
-          <div class="deliverable-item">
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
+          <button class="deliverable-item" type="button" data-deliverable="2">
             <span class="deliverable-name">설명문 및 동의서 초안 (v2)</span>
-            <span class="deliverable-file">00_Research_Plan</span>
-          </div>
-          <div class="deliverable-item">
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
+          <button class="deliverable-item" type="button" data-deliverable="3">
             <span class="deliverable-name">1·2차 문헌 조사 보고서</span>
-            <span class="deliverable-file">02_Daily_Reports</span>
-          </div>
-          <div class="deliverable-item">
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
+          <button class="deliverable-item" type="button" data-deliverable="4">
             <span class="deliverable-name">인용 문헌 목록 (v3)</span>
-            <span class="deliverable-file">06_References</span>
-          </div>
-          <div class="deliverable-item">
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
+          <button class="deliverable-item" type="button" data-deliverable="5">
             <span class="deliverable-name">4개 전문 Subagent·Skill 구성</span>
-            <span class="deliverable-file">.claude/agents · skills</span>
-          </div>
+            <span class="deliverable-file">열어 보기 →</span>
+          </button>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -1350,6 +1723,196 @@
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
       });
+    }
+
+    const deliverables = [
+      {
+        meta: "00_Research_Plan · 2026-12-22_R001_research_plan_v8.md",
+        title: "연구 계획서 초안 (v8)",
+        html: `
+          <p><strong>가제:</strong> 성인 평생교육 학습자의 사무 역량 향상을 위한 AI 활용 교육 프로그램의 교수설계 및 개발 연구</p>
+          <p><strong>버전 발전 과정:</strong> v1(초안) → v2(AI로 배우는 교육 확정) → v3(일반 성인) → v4(단일 프로그램) → v5(4개 영역·시범 운영) → v6(1차 문헌 반영) → v7(RQ1~4 확정) → <strong>v8(국내 KCI 문헌 14편 보완)</strong></p>
+          <div class="modal-section">
+            <h4>핵심 설계 원리 후보</h4>
+            <ul class="modal-list">
+              <li>작성 원리를 먼저 가르치고, AI 수정본과 자신의 글을 비교</li>
+              <li>AI에 맡길 일과 물어볼 일을 구분하고 이유 작성</li>
+              <li>학습자 먼저 시도 → AI 피드백 → 판단·수정 → 교수자 확인</li>
+              <li>4주 이상 운영 및 수준별 단계 지원 우선 검토</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        meta: "00_Research_Plan · 2026-12-22_R001_needs_survey_v4.md",
+        title: "요구 조사 도구 초안 (v4)",
+        html: `
+          <p>성인 평생교육 학습자의 특성, 사무 역량 교육 요구, AI 활용 학습 요구를 파악하기 위한 <strong>설문 및 면담 병행 도구</strong> 초안입니다.</p>
+          <div class="modal-section">
+            <h4>주요 조사 구성</h4>
+            <ul class="modal-list">
+              <li>참여자 기본 특성: 연령대, 컴퓨터·문서·AI 사용 경험, 사무 경험</li>
+              <li>중요도·현재 수준 측정: 업무 문서 작성, 자료 정리·데이터, 발표 구성, 업무 소통</li>
+              <li>우선순위 분석 모형: 대응표본 t검정 · Borich 요구도 · The Locus for Focus</li>
+              <li>질적 보완: 학습자·교수자 반구조화 면담 질문지 포함</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        meta: "00_Research_Plan · 2026-12-22_R001_consent_forms_v2.md",
+        title: "설명문 및 동의서 초안 (v2)",
+        html: `
+          <p>IRB 심의 준비를 염두에 두고 작성한 <strong>연구 참여 설명문 및 동의서 초안</strong>입니다.</p>
+          <div class="modal-section">
+            <h4>주요 윤리·보호 원칙</h4>
+            <ul class="modal-list">
+              <li>자발적 참여 및 중도 철회 자유, 수강·평가상 불이익 없음 명시</li>
+              <li>면담 자료의 AI 전사·분석에 대해 <strong>각각 선택 동의</strong> 적용</li>
+              <li>개인정보 및 회사 내부 자료 입력 금지, 가명 처리 후 분석</li>
+              <li>원자료는 비공개 로컬 폴더(<code>private/</code>, <code>raw_data/</code>)에만 보관</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        meta: "02_Daily_Reports · literature_report_v1 & v2",
+        title: "1·2차 문헌 조사 보고서",
+        html: `
+          <p>AI 활용 교육의 긍정적 효과와 한계를 균형 있게 분석한 두 차례 문헌 조사 보고서입니다.</p>
+          <div class="modal-section">
+            <h4>조사 현황</h4>
+            <ul class="modal-list">
+              <li><strong>1차 조사 (v1):</strong> 최신 해외·국내 문헌 10편 + 기초 문헌 2편 선정 및 서지 대조</li>
+              <li><strong>2차 국내 보완 조사 (v2):</strong> KCI 등재 국내 문헌 14편 추가 검토 (초록 확인)</li>
+              <li><strong>핵심 시사점:</strong> AI 사용 여부보다 <strong>어떻게 설계·활용하느냐</strong>가 학습 전이를 좌우함</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        meta: "06_References · 2026-12-22_R001_reference_list_v3.md",
+        title: "인용 문헌 목록 (v3)",
+        html: `
+          <p>연구 계획서 v8에 반영된 <strong>핵심 인용 문헌 15편</strong>을 정리한 서지 목록입니다.</p>
+          <div class="modal-section">
+            <h4>주요 문헌 예시</h4>
+            <ul class="modal-list">
+              <li>Lira et al. (2026, arXiv†) — AI 피드백 연습과 글쓰기 역량 향상</li>
+              <li>Wiles et al. (2026, <em>Nature Human Behaviour</em>) — 지식근로자 AI 활용과 학습 전이</li>
+              <li>Fan et al. (2025, <em>BJET</em>) — 메타인지적 나태함 경고</li>
+              <li>심희수·박인우 (2025) — 생성형 AI 피드백 학습 효과 메타분석</li>
+              <li>김명랑·윤초롱 (2026) · 조재형 (2026) — 성인학습자 디지털 역량과 AI 의존 사례</li>
+              <li>조대연 (2009) · 오승국 외 (2014) — 교육 요구 우선순위 분석 모형</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        meta: ".claude/agents · .claude/skills",
+        title: "4개 전문 Subagent·Skill 구성",
+        html: `
+          <p>Claude Code 기반 멀티 에이전트 연구 자동화 구조입니다.</p>
+          <div class="modal-section">
+            <h4>에이전트 역할 체계</h4>
+            <ul class="modal-list">
+              <li><strong>Research Director Agent:</strong> 연구 계획 수립, 지휘, 최종 원고 통합</li>
+              <li><strong>Research Agent:</strong> 최신 논문 검색·선별·요약 및 일일 동향 보고</li>
+              <li><strong>Introduction Agent:</strong> 연구 배경·필요성·공백·연구 문제 작성</li>
+              <li><strong>Writing Agent:</strong> 이론적 배경·연구 방법·결론 등 본론 작성</li>
+              <li><strong>Review Agent:</strong> 논리성·타당성·인용·DOI·연구 윤리 독립 검토</li>
+            </ul>
+          </div>
+        `
+      }
+    ];
+
+    document.querySelectorAll("[data-deliverable]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = deliverables[Number(btn.dataset.deliverable)];
+        if (!item) return;
+        modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>${item.meta}</span>`;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = item.html;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    // Reading progress bar
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? Math.min(100, (h.scrollTop / max) * 100) : 0;
+      if (progressBar) progressBar.style.width = pct + "%";
+    }, { passive: true });
+
+    // Petal burst magic
+    const petalColors = ["#f3c4cf", "#e99ab0", "#d6cceb", "#f8dde4", "#ffe4a8"];
+    function spawnPetals(x, y, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-petal";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 50 + Math.random() * 110;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+        const rot = (Math.random() * 360 - 180) + "deg";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+        el.style.setProperty("--dx", dx.toFixed(1) + "px");
+        el.style.setProperty("--dy", dy.toFixed(1) + "px");
+        el.style.setProperty("--rot", rot);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    const heroEl = document.querySelector(".hero");
+    if (heroEl) {
+      heroEl.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        spawnPetals(e.clientX, e.clientY, 12);
+      });
+    }
+
+    const bloomBtn = document.getElementById("bloomBtn");
+    if (bloomBtn) {
+      bloomBtn.addEventListener("click", (e) => {
+        const rect = bloomBtn.getBoundingClientRect();
+        spawnPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+        setTimeout(() => spawnPetals(window.innerWidth * 0.35, 220, 14), 160);
+        setTimeout(() => spawnPetals(window.innerWidth * 0.65, 260, 14), 320);
+      });
+    }
+
+    // Day / Night Firefly Garden toggle
+    const modeBtn = document.getElementById("modeBtn");
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        const isNight = document.body.classList.toggle("night-mode");
+        modeBtn.textContent = isNight ? "낮의 정원" : "밤의 정원";
+        const rect = modeBtn.getBoundingClientRect();
+        spawnPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+      });
+    }
+
+    // Scroll reveal animation
+    document.querySelectorAll(".section").forEach((sec) => sec.classList.add("reveal"));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
     }
   </script>
 </body>
