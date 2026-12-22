@@ -599,6 +599,154 @@
       color: var(--ink-soft);
     }
 
+    .research-feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(31, 43, 34, 0.05);
+    }
+
+    .research-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--sage);
+    }
+
+    .research-title {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.52rem);
+      font-weight: 500;
+      line-height: 1.44;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .research-lead {
+      font-size: 0.96rem;
+      line-height: 1.76;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+
+    .research-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-num {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .deliverable-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .deliverable-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .deliverable-name {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .deliverable-file {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .btn-sage {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #fbf8f2;
+      font-size: 0.94rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-sage:hover {
+      opacity: 0.92;
+    }
+
+    .btn-sage:active {
+      transform: scale(0.98);
+    }
+
+    .modal-section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-section h4 {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .modal-list li {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      line-height: 1.6;
+    }
+
     /* Contact & Footer */
     .contact-card {
       background: var(--surface);
@@ -760,6 +908,19 @@
       .notes-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 20px;
+      }
+
+      .research-feature {
+        padding: 34px 36px;
+      }
+
+      .research-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .deliverable-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .contact-card {
@@ -959,8 +1120,76 @@
     <section id="archive" class="section">
       <div class="section-head">
         <h2 class="section-title">아카이브</h2>
-        <span class="section-desc">작업물, 프로젝트, 즐겨찾기 등을 담을 공간</span>
+        <span class="section-desc">실습 연구계획서 및 멀티 에이전트 결과물</span>
       </div>
+
+      <article class="research-feature">
+        <div class="research-meta">
+          <span style="display:inline-flex; align-items:center; gap:8px;">
+            <span class="note-dot" style="background:#4a634d"></span>
+            AI Research Lab · R001 (v8)
+          </span>
+          <span>2026.12.22 오전 실습 결과물</span>
+        </div>
+        <h3 class="research-title">성인 평생교육 학습자의 사무 역량 향상을 위한<br />AI 활용 교육 프로그램의 교수설계 및 개발 연구</h3>
+        <p class="research-lead">
+          멀티 에이전트 기반 연구 시스템(<code>AI_Research_Lab</code>)으로
+          주제 구체화(v1~v5)부터 1차 문헌 조사(v6), 연구 문제 확정(v7),
+          국내 KCI 문헌 보완(v8)과 요구 조사 도구·동의서 초안까지 단계별로 완성한 실습 결과물입니다.
+        </p>
+
+        <div class="research-stats">
+          <div class="stat-box">
+            <div class="stat-num">v8</div>
+            <div class="stat-label">연구 계획서 개정</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">RQ1–4</div>
+            <div class="stat-label">핵심 연구 문제 확정</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">26편</div>
+            <div class="stat-label">국내외 문헌 검토</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">ADDIE</div>
+            <div class="stat-label">5단계 설계·개발 모형</div>
+          </div>
+        </div>
+
+        <div class="deliverable-grid" aria-label="산출 결과물 목록">
+          <div class="deliverable-item">
+            <span class="deliverable-name">연구 계획서 초안 (v8)</span>
+            <span class="deliverable-file">00_Research_Plan</span>
+          </div>
+          <div class="deliverable-item">
+            <span class="deliverable-name">요구 조사 도구 초안 (v4)</span>
+            <span class="deliverable-file">00_Research_Plan</span>
+          </div>
+          <div class="deliverable-item">
+            <span class="deliverable-name">설명문 및 동의서 초안 (v2)</span>
+            <span class="deliverable-file">00_Research_Plan</span>
+          </div>
+          <div class="deliverable-item">
+            <span class="deliverable-name">1·2차 문헌 조사 보고서</span>
+            <span class="deliverable-file">02_Daily_Reports</span>
+          </div>
+          <div class="deliverable-item">
+            <span class="deliverable-name">인용 문헌 목록 (v3)</span>
+            <span class="deliverable-file">06_References</span>
+          </div>
+          <div class="deliverable-item">
+            <span class="deliverable-name">4개 전문 Subagent·Skill 구성</span>
+            <span class="deliverable-file">.claude/agents · skills</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button class="btn-sage" type="button" id="openPlanModal">연구계획서·결과물 상세 보기 →</button>
+          <span style="font-size:0.86rem; color:var(--ink-soft);">비공개 저장소 원본 보호 · 공개 요약본</span>
+        </div>
+      </article>
+
       <div class="archive-list">
         <div class="archive-row">
           <div class="archive-top">
@@ -1082,6 +1311,46 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
     });
+
+    const openPlanBtn = document.getElementById("openPlanModal");
+    if (openPlanBtn) {
+      openPlanBtn.addEventListener("click", () => {
+        modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>AI Research Lab · R001 (v8) · 2026.12.22</span>`;
+        modalTitle.textContent = "연구계획서 v8 및 실습 결과물 요약";
+        modalBody.innerHTML = `
+          <p><strong>가제:</strong> 성인 평생교육 학습자의 사무 역량 향상을 위한 AI 활용 교육 프로그램의 교수설계 및 개발 연구</p>
+          <p><strong>핵심 관점:</strong> AI를 배우는 교육이 아닌 <strong>AI로 배우는 교육</strong>으로 정의하고, 교육 목표는 사무 역량 향상에 두되 AI는 튜터·연습 상대·피드백 도구로 활용합니다.</p>
+          <div class="modal-section">
+            <h4>확정된 연구 문제 (RQ1~RQ4)</h4>
+            <ul class="modal-list">
+              <li><strong>RQ1.</strong> 성인 평생교육 학습자의 특성, 사무 역량에 대한 교육 요구, AI 활용 학습에 대한 요구는 어떠한가?</li>
+              <li><strong>RQ2.</strong> 성인 학습자의 사무 역량 향상을 위한 AI 활용 교육의 교수설계 원리는 무엇이며, AI·교수자·학습자의 역할은 어떻게 구성되어야 하는가?</li>
+              <li><strong>RQ3.</strong> 설계 원리에 따라 개발한 AI 활용 교육 프로그램은 전문가 관점에서 타당한가?</li>
+              <li><strong>RQ4.</strong> 프로그램을 적용했을 때 학습자의 학습 경험과 사무 역량의 변화는 어떠한가? (소규모 시범 운영 포함)</li>
+            </ul>
+          </div>
+          <div class="modal-section">
+            <h4>교육 내용 4영역 &amp; 수업 흐름 원칙</h4>
+            <ul class="modal-list">
+              <li><strong>4영역:</strong> 업무 문서 작성 · 자료 정리와 표/데이터 · 발표 자료 구성 · 업무 소통</li>
+              <li><strong>수업 흐름:</strong> 학습자 먼저 시도 → AI 설명·피드백 → 학습자 판단·수정 → 교수자 확인</li>
+              <li><strong>평가 원칙:</strong> AI 없는 수행 과제 · AI 협력 수행 · AI 결과물 판단으로 구분해 평가</li>
+            </ul>
+          </div>
+          <div class="modal-section">
+            <h4>멀티 에이전트 산출물 구성</h4>
+            <ul class="modal-list">
+              <li><strong>00_Research_Plan:</strong> 연구 계획서(v5~v8), 요구 조사 도구(v3~v4), 설명문·동의서 초안(v2)</li>
+              <li><strong>02_Daily_Reports:</strong> 1차 문헌 조사 보고서(v1), 국내 KCI 보완 조사 보고서(v2)</li>
+              <li><strong>06_References:</strong> 인용 문헌 목록(v3) — 핵심 인용 15편 서지 대조</li>
+              <li><strong>.claude:</strong> Research Director + 전문 Subagent 4종(Research·Introduction·Writing·Review)</li>
+            </ul>
+          </div>
+        `;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    }
   </script>
 </body>
 </html>
