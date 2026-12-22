@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Deepthinking</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #fdfbf7;
+      --mist: #eef0e7;
+      --line: #ddd7c9;
+      --ink: #1f2b22;
+      --ink-soft: #4e5d52;
+      --sage: #4a634d;
+      --rose: #b86b7d;
+      --crimson: #8f3241;
+      --lavender: #655b8f;
+      --shadow: 0 18px 45px rgba(31, 43, 34, 0.08);
+      --radius: 20px;
+      --content-max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .serif {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, "Times New Roman", serif;
+    }
+
+    .kr-serif {
+      font-family: "Hahmlet", Georgia, "AppleMyungjo", serif;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 245, 239, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221, 215, 201, 0.75);
+    }
+
+    .header-inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      padding: 10px 12px;
+      border-radius: 999px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:active {
+      background: rgba(74, 99, 77, 0.1);
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero-wrap {
+      max-width: var(--content-max);
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 430px;
+      box-shadow: var(--shadow);
+      background: #2b3a2e;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.01);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(22, 31, 24, 0.82) 0%,
+        rgba(22, 31, 24, 0.42) 48%,
+        rgba(22, 31, 24, 0.12) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 36px 28px 34px;
+      max-width: 640px;
+      color: #fbf8f2;
+    }
+
+    .hero-title {
+      font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      font-size: clamp(2.5rem, 6.2vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 400;
+      color: rgba(251, 248, 242, 0.92);
+      line-height: 1.68;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #fbf8f2;
+      color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #f0ebe0;
+    }
+
+    .btn-primary:active,
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: rgba(251, 248, 242, 0.14);
+      color: #fbf8f2;
+      border: 1px solid rgba(251, 248, 242, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(251, 248, 242, 0.24);
+    }
+
+    /* Palette Strip */
+    .palette-bar {
+      max-width: var(--content-max);
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-soft);
+      font-size: 0.86rem;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 43, 34, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 64px 20px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .about-copy {
+      font-size: 1.04rem;
+      line-height: 1.88;
+      color: var(--ink);
+    }
+
+    .about-copy p + p {
+      margin-top: 14px;
+    }
+
+    .about-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .about-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(221, 215, 201, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .about-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .about-label {
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .about-value {
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Notes Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(31, 43, 34, 0.06);
+      border-color: #c8c0ad;
+    }
+
+    .note-card:active {
+      transform: scale(0.99);
+    }
+
+    .note-meta {
+      font-size: 0.86rem;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .note-title {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .note-excerpt {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.68;
+      margin-top: 8px;
+    }
+
+    .note-read {
+      font-size: 0.9rem;
+      color: var(--sage);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      margin-top: -6px;
+    }
+
+    /* Archive list */
+    .archive-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .archive-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .archive-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .archive-name {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .archive-tag {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mist);
+      border: 1px solid var(--line);
+    }
+
+    .archive-summary {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* Contact & Footer */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-title {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .contact-text {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      max-width: 540px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-link {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.93rem;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-link:hover {
+      background: var(--mist);
+      border-color: var(--sage);
+    }
+
+    .site-footer {
+      max-width: var(--content-max);
+      margin: 48px auto 0;
+      padding: 20px 20px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 32, 26, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 24px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 24px 60px rgba(20, 28, 22, 0.22);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      background: var(--mist);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink);
+      display: grid;
+      gap: 14px;
+    }
+
+    /* Responsive Desktop */
+    @media (min-width: 780px) {
+      .header-inner {
+        padding: 16px 32px;
+      }
+
+      .hero-wrap,
+      .palette-bar,
+      .section,
+      .site-footer {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+
+      .hero-content {
+        padding: 48px 44px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .contact-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 36px 36px;
+      }
+
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">Deepthinking</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#notes">생각의 기록</a>
+        <a href="#archive">아카이브</a>
+        <a href="#contact">연락</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-wrap">
+      <section class="hero" aria-label="메인 배너">
+        <img class="hero-img" src="hero-garden.png" alt="분홍 장미와 붉은 장미, 보라색 라벤더가 어우러진 영국식 정원" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">Deepthinking</h1>
+          <p class="hero-subtitle">
+            서두르지 않고 오래 머무르며 길어 올린 생각들.<br />
+            계절마다 천천히 자라나는 개인의 정원 같은 기록 공간입니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#notes" class="btn-primary">생각의 기록 읽기</a>
+            <a href="#about" class="btn-ghost">공간 소개</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="palette-bar">
+      <span>정원 시안 · 문구와 메뉴는 언제든 바꿀 수 있어요</span>
+      <div class="swatches" aria-label="정원 컬러 팔레트">
+        <span class="swatch-item"><span class="swatch-dot" style="background:#4a634d"></span>세이지 그린</span>
+        <span class="swatch-item"><span class="swatch-dot" style="background:#b86b7d"></span>로즈 핑크</span>
+        <span class="swatch-item"><span class="swatch-dot" style="background:#8f3241"></span>크림슨 로즈</span>
+        <span class="swatch-item"><span class="swatch-dot" style="background:#655b8f"></span>라벤더</span>
+      </div>
+    </div>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2 class="section-title">소개</h2>
+        <span class="section-desc">예시 문구 · 원하시는 내용으로 채워 드릴게요</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            빠르게 스쳐 지나가는 문장보다, 한 번 더 곱씹고 천천히 정리한 생각들을 남겨 두는 곳입니다.
+            일상에서 마주한 질문, 책과 사람에게서 얻은 통찰, 그리고 오래도록 기억하고 싶은 장면들을
+            한 편의 정원 일기처럼 차곡차곡 모으고 있습니다.
+          </p>
+          <p>
+            이곳은 완벽하게 가꾸어진 전시장이라기보다, 계절의 결을 따라 조용히 피고 지는 식물들을
+            바라보며 쉬어 갈 수 있는 작은 뜰에 가깝습니다.
+          </p>
+        </div>
+        <aside class="about-card" aria-label="공간 정보">
+          <ul class="about-list">
+            <li>
+              <span class="about-label">공간 이름</span>
+              <span class="about-value">Deepthinking</span>
+            </li>
+            <li>
+              <span class="about-label">주요 주제</span>
+              <span class="about-value">사유 · 기록 · 관심사</span>
+            </li>
+            <li>
+              <span class="about-label">발행 주기</span>
+              <span class="about-value">천천히, 생각날 때마다</span>
+            </li>
+            <li>
+              <span class="about-label">호스팅</span>
+              <span class="about-value">GitHub Pages 예정</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="notes" class="section">
+      <div class="section-head">
+        <h2 class="section-title">생각의 기록</h2>
+        <span class="section-desc">카드를 누르면 예시 본문이 열립니다</span>
+      </div>
+      <div class="notes-grid">
+        <button class="note-card" type="button" data-note="0">
+          <div>
+            <div class="note-meta">
+              <span class="note-dot" style="background:#b86b7d"></span>
+              <span>사유의 단상</span>
+              <span>· 2026.12</span>
+            </div>
+            <h3 class="note-title">천천히 생각하는 일이 주는 여유</h3>
+            <p class="note-excerpt">
+              즉각적인 대답이 넘치는 시대에, 결론을 잠시 미뤄 두고 질문과 함께 머무르는 연습에 대하여.
+            </p>
+          </div>
+          <span class="note-read">글 열어 보기 →</span>
+        </button>
+
+        <button class="note-card" type="button" data-note="1">
+          <div>
+            <div class="note-meta">
+              <span class="note-dot" style="background:#655b8f"></span>
+              <span>일상 메모</span>
+              <span>· 2026.11</span>
+            </div>
+            <h3 class="note-title">계절을 닮은 정원을 가꾸는 마음</h3>
+            <p class="note-excerpt">
+              하루아침에 완성되지 않기에 더 애정이 가는 일들. 작은 돌봄이 쌓여 만드는 단단한 풍경.
+            </p>
+          </div>
+          <span class="note-read">글 열어 보기 →</span>
+        </button>
+
+        <button class="note-card" type="button" data-note="2">
+          <div>
+            <div class="note-meta">
+              <span class="note-dot" style="background:#8f3241"></span>
+              <span>관심의 기록</span>
+              <span>· 2026.10</span>
+            </div>
+            <h3 class="note-title">오래 기억하고 싶은 문장들</h3>
+            <p class="note-excerpt">
+              마음을 붙잡았던 구절들을 곁에 두고, 시간이 지난 뒤 달라진 나의 시선을 덧대어 봅니다.
+            </p>
+          </div>
+          <span class="note-read">글 열어 보기 →</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="archive" class="section">
+      <div class="section-head">
+        <h2 class="section-title">아카이브</h2>
+        <span class="section-desc">작업물, 프로젝트, 즐겨찾기 등을 담을 공간</span>
+      </div>
+      <div class="archive-list">
+        <div class="archive-row">
+          <div class="archive-top">
+            <span class="archive-name">에세이 &amp; 노트 모음</span>
+            <span class="archive-tag">기록</span>
+          </div>
+          <p class="archive-summary">짧은 메모와 긴 글을 주제별로 정리해 두는 서가입니다.</p>
+        </div>
+        <div class="archive-row">
+          <div class="archive-top">
+            <span class="archive-name">프로젝트와 실험</span>
+            <span class="archive-tag">작업</span>
+          </div>
+          <p class="archive-summary">직접 만들고 시도해 본 작은 결과물들을 차곡차곡 기록합니다.</p>
+        </div>
+        <div class="archive-row">
+          <div class="archive-top">
+            <span class="archive-name">좋아하는 책과 영감</span>
+            <span class="archive-tag">수집</span>
+          </div>
+          <p class="archive-summary">깊은 생각을 열어 주었던 책, 전시, 사진, 음악의 목록을 남깁니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-card">
+        <div>
+          <h2 class="contact-title">이야기를 나누고 싶다면</h2>
+          <p class="contact-text">
+            아래 버튼에는 실제 이메일 주소나 GitHub·SNS 링크를 연결해 드릴 수 있어요.
+            공개하고 싶은 연락 수단만 알려 주세요.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="pill-link" href="#contact">이메일 (연결 예정)</a>
+          <a class="pill-link" href="#contact">GitHub (연결 예정)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="serif" style="font-size:1.05rem; color:var(--ink);">Deepthinking</span>
+    <span>© 2026 Deepthinking · 시안 미리보기</span>
+  </footer>
+
+  <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="note-meta" id="modalMeta"></div>
+          <h3 class="note-title" id="modalTitle" style="font-size:1.35rem; margin-top:8px;"></h3>
+        </div>
+        <button class="modal-close" type="button" id="closeModal" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const sampleNotes = [
+      {
+        meta: "사유의 단상 · 2026.12",
+        dot: "#b86b7d",
+        title: "천천히 생각하는 일이 주는 여유",
+        paragraphs: [
+          "이 글은 시안 구성을 확인하기 위한 예시 본문입니다. 실제로 넣고 싶은 글이나 생각의 기록을 보내 주시면 이곳에 그대로 담아 드립니다.",
+          "빠른 답을 찾기보다 질문을 오래 품어 보는 시간은, 흩어졌던 생각들이 스스로 제자리를 찾도록 기다려 주는 일과 닮아 있습니다."
+        ]
+      },
+      {
+        meta: "일상 메모 · 2026.11",
+        dot: "#655b8f",
+        title: "계절을 닮은 정원을 가꾸는 마음",
+        paragraphs: [
+          "이 글은 시안 구성을 확인하기 위한 예시 본문입니다.",
+          "정원은 한 번에 완성되지 않습니다. 비가 오는 날과 햇빛이 머무는 날을 모두 견디며 조금씩 색을 채워 가는 풍경처럼, 이 홈페이지도 천천히 채워 나가면 됩니다."
+        ]
+      },
+      {
+        meta: "관심의 기록 · 2026.10",
+        dot: "#8f3241",
+        title: "오래 기억하고 싶은 문장들",
+        paragraphs: [
+          "이 글은 시안 구성을 확인하기 위한 예시 본문입니다.",
+          "책 속의 밑줄, 대화 중에 스친 한마디, 계절이 바뀔 때마다 떠오르는 문장을 한데 모아 두는 개인 서재로 꾸밀 수도 있습니다."
+        ]
+      }
+    ];
+
+    const modal = document.getElementById("noteModal");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeBtn = document.getElementById("closeModal");
+
+    document.querySelectorAll("[data-note]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const note = sampleNotes[Number(card.dataset.note)];
+        if (!note) return;
+        modalMeta.innerHTML = `<span class="note-dot" style="background:${note.dot}"></span><span>${note.meta}</span>`;
+        modalTitle.textContent = note.title;
+        modalBody.innerHTML = note.paragraphs.map((p) => `<p>${p}</p>`).join("");
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  </script>
+</body>
+</html>
