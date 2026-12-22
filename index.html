@@ -397,6 +397,36 @@
       color: var(--ink-soft);
     }
 
+    .review-links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .youtube-pill {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fbf8f2;
+      font-size: 0.93rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .youtube-pill:hover {
+      opacity: 0.9;
+    }
+
+    .youtube-pill:active {
+      transform: scale(0.98);
+    }
+
     /* About */
     .about-grid {
       display: grid;
@@ -825,6 +855,10 @@
             <div class="review-point-title">03. 감사와 다음 걸음</div>
             <p class="review-point-desc">아낌없이 알려 주신 차승희 교수님과 교육 자리를 마련해 주신 주최 측에 진심으로 감사드립니다.</p>
           </div>
+        </div>
+        <div class="review-links">
+          <a class="youtube-pill" href="https://www.youtube.com/@%EC%8A%B9%EB%A6%AC-m8l" target="_blank" rel="noopener noreferrer">▶ 차승희 교수님 유튜브 (@승리-m8l)</a>
+          <a class="pill-link" href="https://seunghui.com/" target="_blank" rel="noopener noreferrer">교수님 홈페이지 방문</a>
         </div>
       </article>
     </section>
