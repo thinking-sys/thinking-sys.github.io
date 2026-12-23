@@ -1490,6 +1490,242 @@
         align-items: center;
       }
     }
+
+    /* ── Daily Major News Dashboard ── */
+    .news-board {
+      margin-top: 22px;
+      padding: 26px 22px 24px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(42, 52, 42, 0.05);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .news-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-board-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .news-board-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .news-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .news-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .news-filter-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+      min-width: 30px;
+    }
+
+    .news-chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .news-chip:hover {
+      border-color: var(--sage);
+      color: var(--ink);
+    }
+
+    .news-chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fbf8f4;
+      font-weight: 600;
+    }
+
+    body.night .news-chip.active {
+      background: #e6d8a2;
+      border-color: #e6d8a2;
+      color: #1f2821;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .news-board {
+        padding: 30px 30px 28px;
+      }
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .news-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: rgba(251, 248, 244, 0.72);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+    }
+
+    .news-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--sage);
+      box-shadow: 0 8px 20px rgba(42, 52, 42, 0.08);
+    }
+
+    body.night .news-item {
+      background: rgba(24, 34, 29, 0.76);
+      border-color: rgba(230, 216, 162, 0.18);
+    }
+
+    body.night .news-item:hover {
+      border-color: rgba(230, 216, 162, 0.48);
+    }
+
+    .news-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .news-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .news-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+
+    .news-badge.region-kr {
+      background: rgba(74, 99, 77, 0.12);
+      color: #3a523d;
+    }
+
+    .news-badge.region-world {
+      background: rgba(111, 96, 150, 0.14);
+      color: #554879;
+    }
+
+    body.night .news-badge.region-kr {
+      background: rgba(145, 196, 152, 0.2);
+      color: #bfe0c3;
+    }
+
+    body.night .news-badge.region-world {
+      background: rgba(185, 169, 224, 0.22);
+      color: #d8cdf0;
+    }
+
+    .news-badge.cat {
+      background: rgba(201, 136, 154, 0.16);
+      color: #7c3547;
+    }
+
+    body.night .news-badge.cat {
+      background: rgba(226, 168, 184, 0.2);
+      color: #f0cad5;
+    }
+
+    .news-date {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .news-item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .news-item-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .news-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    .news-item-link {
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    body.night .news-item-link {
+      color: #e6d8a2;
+    }
+
+    .news-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
@@ -1657,10 +1893,35 @@
           </div>
         </div>
         <div class="review-links">
-          <a class="youtube-pill" href="https://www.youtube.com/@%EC%8A%B9%EB%A6%AC-m8l" target="_blank" rel="noopener noreferrer">▶ 차승희 교수님 유튜브 (@승리-m8l)</a>
           <a class="pill-link" href="https://seunghui.com/" target="_blank" rel="noopener noreferrer">교수님 홈페이지 방문</a>
         </div>
       </article>
+
+      <div class="news-board" id="daily-news" aria-label="오늘의 주요 뉴스">
+        <div class="news-board-head">
+          <h3 class="news-board-title">📰 오늘의 주요 뉴스 · 한눈에 보기</h3>
+          <span class="news-board-meta" id="newsCount">2026.12.24 (목) 기준 · 한국 &amp; 세계 16건</span>
+        </div>
+        <div class="news-controls">
+          <div class="news-filter-row" role="group" aria-label="지역 필터">
+            <span class="news-filter-label">지역</span>
+            <button type="button" class="news-chip active" data-news-region="all">전체</button>
+            <button type="button" class="news-chip" data-news-region="kr">한국</button>
+            <button type="button" class="news-chip" data-news-region="world">세계</button>
+          </div>
+          <div class="news-filter-row" role="group" aria-label="분야 필터">
+            <span class="news-filter-label">분야</span>
+            <button type="button" class="news-chip active" data-news-cat="all">전체</button>
+            <button type="button" class="news-chip" data-news-cat="정치">정치</button>
+            <button type="button" class="news-chip" data-news-cat="경제">경제</button>
+            <button type="button" class="news-chip" data-news-cat="시사">시사</button>
+            <button type="button" class="news-chip" data-news-cat="문화">문화</button>
+            <button type="button" class="news-chip" data-news-cat="예술">예술</button>
+            <button type="button" class="news-chip" data-news-cat="교육">교육</button>
+          </div>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
     </section>
 
     <section id="about" class="section">
@@ -2601,7 +2862,7 @@
           </div>
           <div class="modal-section">
             <h4>02. AI 활용 교육 &amp; 업무혁신 인사이트</h4>
-            <p>참고 채널: <a href="https://www.youtube.com/@%EC%8A%B9%EB%A6%AC-m8l" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">차승희 교수님 유튜브 (@승리-m8l)</a> · <a href="https://seunghui.com/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">공식 홈페이지</a></p>
+            <p>참고 자료: <a href="https://seunghui.com/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">차승희 교수님 공식 홈페이지</a></p>
             <p>오늘 특강에서 배운 실습 중심 AI 활용 아이디어와, 실제 결과물로 바로 연결하는 워크플로우를 계속 수집하고 있습니다.</p>
           </div>
           <div class="modal-section">
@@ -2624,6 +2885,230 @@
         document.body.style.overflow = "hidden";
       });
     });
+
+    /* ── Daily Major News Dashboard (2026-12-24 기준, 한국·세계 6개 분야) ── */
+    const dailyNewsItems = [
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["정치"],
+        date: "2026.12.24",
+        title: "174개 공공기관 2차 지방이전 계획 발표…한은·예보 등 세종 이전 반발",
+        desc: "정부가 내년 하반기부터 순차 추진할 2차 공공기관 이전안을 내놨으며, 한국은행 노조는 법 개정 필요성과 중앙은행 독립성을 들어 반발했습니다.",
+        source: "뉴스웍스",
+        url: "https://www.newsworks.co.kr/news/articleView.html?idxno=907874"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["정치"],
+        date: "2026.12.24",
+        title: "윤 전 대통령 '무상 여론조사 수수' 대법 상고심 오늘 생중계 선고",
+        desc: "1심 유죄(징역 2년)·2심 무죄로 엇갈린 정치자금법 위반 사건의 대법원 최종 판단이 오늘 오전 11시 생중계됩니다.",
+        source: "연합뉴스TV",
+        url: "https://www.yonhapnewstv.co.kr/news/MYH20261224002934Xfs"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["경제"],
+        date: "2026.12.24",
+        title: "일몰 앞둔 기업구조조정촉진법 4년 연장 통과…2030년 말까지 유지",
+        desc: "워크아웃 제도의 근거 법안이 국회 본회의를 통과했지만, 필리버스터 여파로 남은 일몰법 8건은 자정 산회로 처리가 미뤄졌습니다.",
+        source: "연합뉴스",
+        url: "https://www.yna.co.kr/view/MYH20261224001900038"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["경제"],
+        date: "2026.12.24",
+        title: "최태원·노소영 재산분할 재상고심 오늘 선고…9,440억 원 결론 주목",
+        desc: "파기환송심이 정한 재산분할금 9,440억 원을 대법원이 확정하면 9년 넘게 이어진 법정 갈등이 마무리됩니다.",
+        source: "SBS",
+        url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907624"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["시사"],
+        date: "2026.12.24",
+        title: "10월 출생아 2만4,417명(11.0%↑)…3년 연속 연간 증가 확실시",
+        desc: "누적 출생아 수가 전년 대비 13.9% 늘고 10월 합계출산율도 0.90명을 기록하며 완만한 회복 흐름을 이어가고 있습니다.",
+        source: "뉴스웍스",
+        url: "https://www.newsworks.co.kr/news/articleView.html?idxno=907874"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["시사"],
+        date: "2026.12.24",
+        title: "대법원장 탄핵 규탄 전국 대학생 8,500명 신촌~국회 행진 집회",
+        desc: "전국 32개 대학 총학생회가 공동 시국선언문을 발표하고 여의도 국회 앞에서 삼권분립 수호를 촉구했습니다.",
+        source: "뉴스웍스",
+        url: "https://www.newsworks.co.kr/news/articleView.html?idxno=907874"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["문화"],
+        date: "2026.12.23",
+        title: "문화예술·학술 기관 대거 지방이전…예술경영지원센터·문예위 등 전남광주 배치",
+        desc: "국가유산진흥원은 대전, 미디어 관련 기관은 세종, 한국문학번역원은 전북, 영상자료원은 부산 등으로 분산 이전이 발표됐습니다.",
+        source: "연합뉴스",
+        url: "https://www.yna.co.kr/view/AKR20261223077000005"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["예술"],
+        date: "2026.12.23",
+        title: "한빛예술단, AI 활용 가족 음악극·스페인 초청공연까지 '희망음악회' 성료",
+        desc: "시각장애 전문 연주단이 배리어프리 오페라·AI 창작 음악극에 이어 스페인 무대까지 활동 폭을 넓혔습니다.",
+        source: "동아일보",
+        url: "https://www.donga.com/news/Culture/article/all/20261223/135254404/1"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["교육"],
+        date: "2026.12.23",
+        title: "산은나눔재단 '별별작업실', 생성형 AI·문화예술 교육으로 AI 리터러시 상승",
+        desc: "다문화 배경 아동·청소년 93명이 AI로 노래와 대본을 창작하고 뮤지컬을 올렸으며, 자기조절·비판 역량이 뚜렷하게 올랐습니다.",
+        source: "매일경제",
+        url: "https://www.mk.co.kr/news/society/12241036"
+      },
+      {
+        region: "kr",
+        regionLabel: "한국",
+        cats: ["교육", "예술"],
+        date: "2026.12.23",
+        title: "국립남도국악원, 미래교원 동계 국악연수생 40명 모집",
+        desc: "내년 2월 4박 5일 합숙으로 진행되며 기존 단소 과목에 소금을 새로 추가해 예비 교원의 실기 역량을 키웁니다.",
+        source: "연합뉴스",
+        url: "https://www.yna.co.kr/view/AKR20261223071300054"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["정치"],
+        date: "2026.12.23",
+        title: "트럼프, 이스라엘 신임 총리 아이젠코트와 첫 대면 회담",
+        desc: "플로리다 마러라고에서 군사 지원 방안을 논의했으며, 트럼프 대통령은 이란에 대해 '즉각적인 계획은 없다'고 밝혔습니다.",
+        source: "Anadolu Agency",
+        url: "https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["경제"],
+        date: "2026.12.24",
+        title: "미 11월 PCE 물가 3.8%로 3년 만에 최고…추가 금리 인상 가능성 부상",
+        desc: "시장 예상치를 웃도는 물가와 견조한 실질 소비지출이 겹치며 내년 연준의 추가 긴축 우려가 커지고 있습니다.",
+        source: "SBS",
+        url: "https://news.sbs.co.kr/news/endPage.do?news_id=N1008907624"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["경제", "시사"],
+        date: "2026.12.23",
+        title: "트럼프 '대중 반도체 수출통제법, 대규모 무역전쟁 우려'…엔비디아 신용등급 하향",
+        desc: "미 의회 만장일치 통과 법안에 트럼프 대통령이 제동을 걸고 나섰으며, S&P는 엔비디아 등급을 AA에서 AA-로 한 단계 내렸습니다.",
+        source: "데일리안 / AA",
+        url: "https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["시사"],
+        date: "2026.12.23",
+        title: "스페이스X 스타십 1·2단 전체 회수 첫 성공…유엔 내년 인도지원 370억 달러 호소",
+        desc: "궤도 발사체 전체를 한 번의 임무에서 회수한 첫 사례가 기록됐으며, 유엔은 팔레스타인 지역 등에 대한 대규모 지원을 요청했습니다.",
+        source: "Anadolu Agency",
+        url: "https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["문화", "예술"],
+        date: "2026.12.23",
+        title: "할리우드 거장 배우·감독 클린트 이스트우드 별세(향년 96세)",
+        desc: "'용서받지 못한 자', '밀리언 달러 베이비' 등으로 아카데미상을 수상한 영화계의 거장이 캘리포니아 자택에서 영면했습니다.",
+        source: "AP News",
+        url: "https://apnews.com/newsletter/morning-wire/december-23-2026"
+      },
+      {
+        region: "world",
+        regionLabel: "세계",
+        cats: ["문화", "교육"],
+        date: "2026.12.23",
+        title: "그리스 미에자서 아리스토텔레스가 알렉산더 대왕 가르친 유적 모자이크 발굴",
+        desc: "기원전 4세기 중반으로 추정되는 150㎡ 규모 자갈 모자이크가 고대 왕립 체육관 터에서 확인됐습니다.",
+        source: "Anadolu Agency",
+        url: "https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999"
+      }
+    ];
+
+    const newsGrid = document.getElementById("newsGrid");
+    const newsCount = document.getElementById("newsCount");
+    let activeRegion = "all";
+    let activeCat = "all";
+
+    function renderNews() {
+      if (!newsGrid) return;
+      const filtered = dailyNewsItems.filter((item) => {
+        const matchRegion = activeRegion === "all" || item.region === activeRegion;
+        const matchCat = activeCat === "all" || item.cats.includes(activeCat);
+        return matchRegion && matchCat;
+      });
+      if (newsCount) {
+        newsCount.textContent = `2026.12.24 (목) 기준 · 표시 ${filtered.length} / 전체 ${dailyNewsItems.length}건`;
+      }
+      if (!filtered.length) {
+        newsGrid.innerHTML = `<div class="news-empty">선택한 조건에 맞는 뉴스가 없습니다. 다른 지역이나 분야를 눌러 보세요.</div>`;
+        return;
+      }
+      newsGrid.innerHTML = filtered.map((item) => `
+        <a class="news-item" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="news-item-top">
+              <div class="news-badges">
+                <span class="news-badge ${item.region === "kr" ? "region-kr" : "region-world"}">${item.regionLabel}</span>
+                ${item.cats.map((c) => `<span class="news-badge cat">${c}</span>`).join("")}
+              </div>
+              <span class="news-date">${item.date}</span>
+            </div>
+            <h4 class="news-item-title">${item.title}</h4>
+            <p class="news-item-desc">${item.desc}</p>
+          </div>
+          <div class="news-item-foot">
+            <span>출처 · ${item.source}</span>
+            <span class="news-item-link">기사 보기 →</span>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-news-region]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-news-region]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.newsRegion;
+        renderNews();
+      });
+    });
+
+    document.querySelectorAll("[data-news-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-news-cat]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.newsCat;
+        renderNews();
+      });
+    });
+
+    renderNews();
   </script>
 </body>
 </html>
