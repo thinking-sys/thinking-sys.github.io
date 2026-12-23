@@ -1726,6 +1726,271 @@
       color: var(--muted);
       font-size: 13.5px;
     }
+
+    /* ── Locked Private Research Archive ── */
+    .research-locked {
+      background: var(--surface);
+      border: 1.5px dashed rgba(74, 99, 77, 0.36);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 10px 28px rgba(42, 52, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .research-locked:hover,
+    .research-locked:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--sage);
+      box-shadow: 0 14px 32px rgba(42, 52, 42, 0.1);
+      outline: none;
+    }
+
+    body.night .research-locked {
+      border-color: rgba(230, 216, 162, 0.35);
+      background: rgba(24, 34, 29, 0.84);
+    }
+
+    .locked-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .locked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(143, 51, 67, 0.11);
+      color: #8f3343;
+    }
+
+    body.night .locked-badge {
+      background: rgba(230, 216, 162, 0.18);
+      color: #f3e4b2;
+    }
+
+    .locked-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .locked-body {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .locked-icon {
+      font-size: 28px;
+      line-height: 1;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(74, 99, 77, 0.1);
+      flex-shrink: 0;
+    }
+
+    body.night .locked-icon {
+      background: rgba(230, 216, 162, 0.14);
+    }
+
+    .locked-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .locked-cats {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+
+    .locked-cats strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .locked-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .locked-tag {
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 99, 77, 0.08);
+      border: 1px solid rgba(74, 99, 77, 0.14);
+    }
+
+    body.night .locked-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(230, 216, 162, 0.2);
+      color: #d8dfd8;
+    }
+
+    .locked-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .locked-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .unlock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: rgba(74, 99, 77, 0.09);
+      border: 1px solid rgba(74, 99, 77, 0.2);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    body.night .unlock-bar {
+      background: rgba(230, 216, 162, 0.12);
+      border-color: rgba(230, 216, 162, 0.28);
+    }
+
+    .lock-again-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pw-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 28, 23, 0.58);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+
+    .pw-modal-backdrop.open {
+      display: flex;
+    }
+
+    .pw-modal {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    .pw-modal h3 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+
+    .pw-modal p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .pw-input-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pw-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(251, 248, 244, 0.9);
+      color: #243026;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .pw-toggle {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .pw-error {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 13px;
+      color: #a62c3e;
+      font-weight: 500;
+    }
+
+    body.night .pw-error {
+      color: #f3a6b2;
+    }
+
+    .pw-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .locked-body {
+        flex-direction: column;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1734,7 +1999,7 @@
     <div class="header-inner">
       <a href="#top" class="brand">Deepthinking</a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#review">강의 후기</a>
+        <a href="#review">주요 뉴스</a>
         <a href="#about">소개</a>
         <a href="#notes">생각의 기록</a>
         <a href="#archive">아카이브</a>
@@ -1746,7 +2011,7 @@
   <main id="top">
     <div class="hero-wrap">
       <section class="hero" aria-label="메인 배너">
-        <img class="hero-img" src="hero-garden.png" alt="분홍 장미와 붉은 장미, 라벤더가 어우러진 영국식 정원에서 소풍을 즐기는 소년과 소녀" />
+        <img class="hero-img" src="hero-garden.png" alt="분홍 장미와 붉은 장미, 라벤더가 어우러진 영국식 돌담 정원" />
         <div class="hero-scrim" aria-hidden="true"></div>
 
         <div class="fx-controls">
@@ -1840,10 +2105,6 @@
             <a href="#notes" class="btn-primary">생각의 기록 읽기</a>
             <a href="#about" class="btn-ghost">공간 소개</a>
           </div>
-          <p class="hero-tribute">
-            새로운 시야를 열어 주신 차승희 교수님의 명강의와<br />
-            세심하게 자리를 마련해 주신 주최 측에 깊이 감사드립니다.
-          </p>
         </div>
       </section>
     </div>
@@ -1860,44 +2121,11 @@
 
     <section id="review" class="section">
       <div class="section-head">
-        <h2 class="section-title">오늘의 강의 후기</h2>
-        <span class="section-desc">2026년 12월 22일 · 피클 교육 &amp; 경진대회</span>
+        <h2 class="section-title">오늘의 주요 뉴스</h2>
+        <span class="section-desc">한국 · 세계 6개 분야 한눈에 보기</span>
       </div>
-      <article class="review-card">
-        <div class="review-top">
-          <span class="review-badge">
-            <span class="note-dot" style="background:#8f3241"></span>
-            차승희 교수님 특강 소감
-          </span>
-          <span class="review-date">2026.12.22 (화)</span>
-        </div>
-        <h3 class="review-title">아이디어를 곧바로 세상에 띄운 하루</h3>
-        <p class="review-lead">
-          막연하게만 느껴졌던 나만의 개인 홈페이지 제작을 오늘 강의에서 직접 완성해 보았습니다.
-          차승희 교수님의 명쾌한 안내와 세심한 커리큘럼 덕분에, 머릿속의 분위기와 이름을
-          실제 디자인으로 옮기고 GitHub Pages에 공개 배포하는 전 과정을 한 번에 경험할 수 있었던
-          뜻깊은 시간이었습니다.
-        </p>
-        <div class="review-points">
-          <div class="review-point">
-            <div class="review-point-title">01. 방향과 감각의 구체화</div>
-            <p class="review-point-desc">좋아하는 정원 사진 한 장에서 색감과 무드를 뽑아내어 나만의 ‘Deepthinking’ 브랜드로 완성했습니다.</p>
-          </div>
-          <div class="review-point">
-            <div class="review-point-title">02. 직접 배포하는 성취감</div>
-            <p class="review-point-desc">로컬 시안에 머물지 않고 GitHub 저장소 생성부터 HTTPS 기반 실제 웹 주소 공개까지 끝냈습니다.</p>
-          </div>
-          <div class="review-point">
-            <div class="review-point-title">03. 감사와 다음 걸음</div>
-            <p class="review-point-desc">아낌없이 알려 주신 차승희 교수님과 교육 자리를 마련해 주신 주최 측에 진심으로 감사드립니다.</p>
-          </div>
-        </div>
-        <div class="review-links">
-          <a class="pill-link" href="https://seunghui.com/" target="_blank" rel="noopener noreferrer">교수님 홈페이지 방문</a>
-        </div>
-      </article>
 
-      <div class="news-board" id="daily-news" aria-label="오늘의 주요 뉴스">
+      <div class="news-board" id="daily-news" aria-label="오늘의 주요 뉴스" style="margin-top:0;">
         <div class="news-board-head">
           <h3 class="news-board-title">📰 오늘의 주요 뉴스 · 한눈에 보기</h3>
           <span class="news-board-meta" id="newsCount">2026.12.24 (목) 기준 · 한국 &amp; 세계 16건</span>
@@ -2020,135 +2248,38 @@
     <section id="archive" class="section">
       <div class="section-head">
         <h2 class="section-title">아카이브</h2>
-        <span class="section-desc">실습 연구계획서 및 멀티 에이전트 결과물</span>
+        <span class="section-desc">연구 주제 범주만 공개 · 상세 내용은 암호 입력 후 열람</span>
       </div>
 
-      <article class="research-feature">
-        <div class="research-meta">
-          <span style="display:inline-flex; align-items:center; gap:8px;">
-            <span class="note-dot" style="background:#4a634d"></span>
-            AI Research Lab · R001 (v8)
-          </span>
-          <span>2026.12.22 오전 실습 결과물</span>
+      <article class="research-locked" id="researchLockedCard" role="button" tabindex="0" aria-label="비공개 연구 아카이브 암호 입력 후 열람">
+        <div class="locked-top">
+          <span class="locked-badge">🔒 비공개 연구 게시판</span>
+          <span class="locked-hint">암호 입력 후 열람 가능</span>
         </div>
-        <h3 class="research-title">성인 평생교육 학습자의 사무 역량 향상을 위한<br />AI 활용 교육 프로그램의 교수설계 및 개발 연구</h3>
-        <p class="research-lead">
-          멀티 에이전트 기반 연구 시스템(<code>AI_Research_Lab</code>)으로
-          주제 구체화(v1~v5)부터 1차 문헌 조사(v6), 연구 문제 확정(v7),
-          국내 KCI 문헌 보완(v8)과 요구 조사 도구·동의서 초안까지 단계별로 완성한 실습 결과물입니다.
-        </p>
-
-        <div class="research-stats">
-          <div class="stat-box">
-            <div class="stat-num">v8</div>
-            <div class="stat-label">연구 계획서 개정</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">RQ1–4</div>
-            <div class="stat-label">핵심 연구 문제 확정</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">26편</div>
-            <div class="stat-label">국내외 문헌 검토</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">ADDIE</div>
-            <div class="stat-label">5단계 설계·개발 모형</div>
-          </div>
-        </div>
-
-        <div class="deliverable-grid" aria-label="산출 결과물 목록">
-          <button class="deliverable-item" type="button" data-deliverable="0">
-            <span class="deliverable-name">연구 계획서 초안 (v8)</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-          <button class="deliverable-item" type="button" data-deliverable="1">
-            <span class="deliverable-name">요구 조사 도구 초안 (v4)</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-          <button class="deliverable-item" type="button" data-deliverable="2">
-            <span class="deliverable-name">설명문 및 동의서 초안 (v2)</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-          <button class="deliverable-item" type="button" data-deliverable="3">
-            <span class="deliverable-name">1·2차 문헌 조사 보고서</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-          <button class="deliverable-item" type="button" data-deliverable="4">
-            <span class="deliverable-name">인용 문헌 목록 (v3)</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-          <button class="deliverable-item" type="button" data-deliverable="5">
-            <span class="deliverable-name">4개 전문 Subagent·Skill 구성</span>
-            <span class="deliverable-file">열어 보기 →</span>
-          </button>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <button class="btn-sage" type="button" id="openPlanModal">연구계획서·결과물 상세 보기 →</button>
-          <span style="font-size:0.86rem; color:var(--ink-soft);">비공개 저장소 원본 보호 · 공개 요약본</span>
-        </div>
-
-        <div class="lab-panel" id="researchTimeline">
-          <div class="lab-head">
-            <div class="lab-title">실시간 AI 연구 과정 타임라인 (v1 → v8)</div>
-            <span class="lab-badge"><span class="lab-badge-dot"></span>멀티 에이전트 체험</span>
-          </div>
-
-          <div class="timeline-steps" id="timelineSteps" role="tablist" aria-label="연구 버전 단계">
-            <button class="step-btn active" type="button" data-step="0">v1 초안</button>
-            <button class="step-btn" type="button" data-step="1">v2 관점 확정</button>
-            <button class="step-btn" type="button" data-step="2">v3 대상 설정</button>
-            <button class="step-btn" type="button" data-step="3">v4 범위 집중</button>
-            <button class="step-btn" type="button" data-step="4">v5 시범 설계</button>
-            <button class="step-btn" type="button" data-step="5">v6 1차 문헌</button>
-            <button class="step-btn" type="button" data-step="6">v7 RQ 확정</button>
-            <button class="step-btn" type="button" data-step="7">v8 최종 보완</button>
-          </div>
-
-          <div class="timeline-progress" aria-hidden="true">
-            <div class="timeline-progress-fill" id="timelineProgressFill"></div>
-          </div>
-
-          <div class="timeline-card" id="timelineCard">
-            <div class="timeline-card-top">
-              <div class="timeline-ver" id="timelineVer">v1 · 첫 연구 아이디어 스케치</div>
-              <div class="timeline-agent" id="timelineAgent">Research Director</div>
+        <div class="locked-body">
+          <div class="locked-icon" aria-hidden="true">🔐</div>
+          <div class="locked-copy">
+            <h3 class="locked-title">AI Research Lab · 연구 프로젝트 아카이브</h3>
+            <p class="locked-cats">
+              <span>연구 주제 범주</span>
+              <strong>성인 평생교육 · AI 활용 교육 프로그램 교수설계</strong>
+            </p>
+            <div class="locked-tags" aria-label="포함 자료 범주">
+              <span class="locked-tag">연구계획서</span>
+              <span class="locked-tag">요구 조사 도구</span>
+              <span class="locked-tag">윤리·동의서</span>
+              <span class="locked-tag">문헌 조사 보고서</span>
+              <span class="locked-tag">인용 문헌</span>
+              <span class="locked-tag">타임라인·에이전트 체험</span>
             </div>
-            <p class="timeline-desc" id="timelineDesc">성인 학습자의 디지털·사무 역량 격차를 줄이는 AI 교육 프로그램의 필요성을 처음 구조화하고, 연구 배경과 예비 가제를 세웠습니다.</p>
-            <div style="font-size:0.82rem; color:var(--sage); font-weight:600;" id="timelineResult">산출: 초기 문제의식 · 연구 방향 메모</div>
           </div>
-
-          <div class="timeline-controls">
-            <button class="lab-play-btn" type="button" id="timelinePlayBtn">▶ v1→v8 자동 재생</button>
-            <span style="font-size:0.82rem; color:var(--ink-soft);" id="timelineCounter">1 / 8 단계</span>
-          </div>
-
-          <div class="agent-grid" aria-label="전문 에이전트 체험">
-            <button class="agent-card active" type="button" data-agent="0">
-              <div class="agent-role">🧭 Research Director</div>
-              <div class="agent-mini">연구 전체 흐름 조율 · 버전 의사결정</div>
-            </button>
-            <button class="agent-card" type="button" data-agent="1">
-              <div class="agent-role">📚 Literature Reviewer</div>
-              <div class="agent-mini">국내외 26편 선행연구 탐색·비교</div>
-            </button>
-            <button class="agent-card" type="button" data-agent="2">
-              <div class="agent-role">🧩 Instructional Designer</div>
-              <div class="agent-mini">ADDIE 5단계·요구 조사 도구 설계</div>
-            </button>
-            <button class="agent-card" type="button" data-agent="3">
-              <div class="agent-role">🛡️ Ethics &amp; Quality Reviewer</div>
-              <div class="agent-mini">설명문·동의서 초안 및 윤리 검토</div>
-            </button>
-          </div>
-
-          <div class="agent-output" id="agentOutput" aria-live="polite">
-            <div class="agent-output-label" id="agentOutputLabel">Research Director 응답 시뮬레이션</div>
-            <div id="agentOutputText">“이번 주제의 핵심은 ‘AI 기능 암기’가 아니라 ‘성인 학습자의 실제 사무 역량 향상’입니다. v2에서 AI를 튜터·피드백 도구로 정의해 연구 초점을 고정하겠습니다.”</div>
-          </div>
+        </div>
+        <div class="locked-foot">
+          <span class="locked-note">실제 연구 내용·산출물·시뮬레이터는 AES-256-GCM 암호화로 보호되어 있습니다.</span>
+          <button class="btn-sage locked-open-btn" type="button" id="openArchiveLockBtn">🔑 암호 입력하고 내용 보기</button>
         </div>
       </article>
+      <div id="researchUnlockedMount" hidden></div>
 
       <div class="archive-list" aria-label="아카이브 서가">
         <button class="archive-row" type="button" data-shelf="0">
@@ -2197,7 +2328,7 @@
 
   <footer class="site-footer">
     <span class="serif" style="font-size:1.05rem; color:var(--ink);">Deepthinking</span>
-    <span>© 2026 Deepthinking · Special thanks to 차승희 교수님</span>
+    <span>© 2026 Deepthinking</span>
   </footer>
 
   <div class="modal-backdrop" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2210,6 +2341,25 @@
         <button class="modal-close" type="button" id="closeModal" aria-label="닫기">×</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+
+  <div class="pw-modal-backdrop" id="pwModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+    <div class="pw-modal">
+      <h3 id="pwModalTitle">🔒 연구 아카이브 잠금 해제</h3>
+      <p>이 게시판은 비공개입니다. 암호를 입력하면 <strong>AI Research Lab · R001</strong>의 상세 내용과 결과물이 열립니다.</p>
+      <form id="pwUnlockForm" autocomplete="off">
+        <div class="pw-input-wrap">
+          <input class="pw-input" id="pwInput" type="password" placeholder="암호를 입력하세요" autocomplete="current-password" required />
+          <button class="pw-toggle" id="pwToggleBtn" type="button" aria-label="암호 표시 전환">보기</button>
+        </div>
+        <div class="pw-error" id="pwError" role="alert"></div>
+        <div class="pw-actions">
+          <button class="lock-again-btn" id="pwCancelBtn" type="button">취소</button>
+          <button class="btn-sage" id="pwSubmitBtn" type="submit">열람하기</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2275,159 +2425,6 @@
       if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
     });
 
-    const openPlanBtn = document.getElementById("openPlanModal");
-    if (openPlanBtn) {
-      openPlanBtn.addEventListener("click", () => {
-        modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>AI Research Lab · R001 (v8) · 2026.12.22</span>`;
-        modalTitle.textContent = "연구계획서 v8 및 실습 결과물 요약";
-        modalBody.innerHTML = `
-          <p><strong>가제:</strong> 성인 평생교육 학습자의 사무 역량 향상을 위한 AI 활용 교육 프로그램의 교수설계 및 개발 연구</p>
-          <p><strong>핵심 관점:</strong> AI를 배우는 교육이 아닌 <strong>AI로 배우는 교육</strong>으로 정의하고, 교육 목표는 사무 역량 향상에 두되 AI는 튜터·연습 상대·피드백 도구로 활용합니다.</p>
-          <div class="modal-section">
-            <h4>확정된 연구 문제 (RQ1~RQ4)</h4>
-            <ul class="modal-list">
-              <li><strong>RQ1.</strong> 성인 평생교육 학습자의 특성, 사무 역량에 대한 교육 요구, AI 활용 학습에 대한 요구는 어떠한가?</li>
-              <li><strong>RQ2.</strong> 성인 학습자의 사무 역량 향상을 위한 AI 활용 교육의 교수설계 원리는 무엇이며, AI·교수자·학습자의 역할은 어떻게 구성되어야 하는가?</li>
-              <li><strong>RQ3.</strong> 설계 원리에 따라 개발한 AI 활용 교육 프로그램은 전문가 관점에서 타당한가?</li>
-              <li><strong>RQ4.</strong> 프로그램을 적용했을 때 학습자의 학습 경험과 사무 역량의 변화는 어떠한가? (소규모 시범 운영 포함)</li>
-            </ul>
-          </div>
-          <div class="modal-section">
-            <h4>교육 내용 4영역 &amp; 수업 흐름 원칙</h4>
-            <ul class="modal-list">
-              <li><strong>4영역:</strong> 업무 문서 작성 · 자료 정리와 표/데이터 · 발표 자료 구성 · 업무 소통</li>
-              <li><strong>수업 흐름:</strong> 학습자 먼저 시도 → AI 설명·피드백 → 학습자 판단·수정 → 교수자 확인</li>
-              <li><strong>평가 원칙:</strong> AI 없는 수행 과제 · AI 협력 수행 · AI 결과물 판단으로 구분해 평가</li>
-            </ul>
-          </div>
-          <div class="modal-section">
-            <h4>멀티 에이전트 산출물 구성</h4>
-            <ul class="modal-list">
-              <li><strong>00_Research_Plan:</strong> 연구 계획서(v5~v8), 요구 조사 도구(v3~v4), 설명문·동의서 초안(v2)</li>
-              <li><strong>02_Daily_Reports:</strong> 1차 문헌 조사 보고서(v1), 국내 KCI 보완 조사 보고서(v2)</li>
-              <li><strong>06_References:</strong> 인용 문헌 목록(v3) — 핵심 인용 15편 서지 대조</li>
-              <li><strong>.claude:</strong> Research Director + 전문 Subagent 4종(Research·Introduction·Writing·Review)</li>
-            </ul>
-          </div>
-        `;
-        modal.classList.add("open");
-        document.body.style.overflow = "hidden";
-      });
-    }
-
-    const deliverables = [
-      {
-        meta: "00_Research_Plan · 2026-12-22_R001_research_plan_v8.md",
-        title: "연구 계획서 초안 (v8)",
-        html: `
-          <p><strong>가제:</strong> 성인 평생교육 학습자의 사무 역량 향상을 위한 AI 활용 교육 프로그램의 교수설계 및 개발 연구</p>
-          <p><strong>버전 발전 과정:</strong> v1(초안) → v2(AI로 배우는 교육 확정) → v3(일반 성인) → v4(단일 프로그램) → v5(4개 영역·시범 운영) → v6(1차 문헌 반영) → v7(RQ1~4 확정) → <strong>v8(국내 KCI 문헌 14편 보완)</strong></p>
-          <div class="modal-section">
-            <h4>핵심 설계 원리 후보</h4>
-            <ul class="modal-list">
-              <li>작성 원리를 먼저 가르치고, AI 수정본과 자신의 글을 비교</li>
-              <li>AI에 맡길 일과 물어볼 일을 구분하고 이유 작성</li>
-              <li>학습자 먼저 시도 → AI 피드백 → 판단·수정 → 교수자 확인</li>
-              <li>4주 이상 운영 및 수준별 단계 지원 우선 검토</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        meta: "00_Research_Plan · 2026-12-22_R001_needs_survey_v4.md",
-        title: "요구 조사 도구 초안 (v4)",
-        html: `
-          <p>성인 평생교육 학습자의 특성, 사무 역량 교육 요구, AI 활용 학습 요구를 파악하기 위한 <strong>설문 및 면담 병행 도구</strong> 초안입니다.</p>
-          <div class="modal-section">
-            <h4>주요 조사 구성</h4>
-            <ul class="modal-list">
-              <li>참여자 기본 특성: 연령대, 컴퓨터·문서·AI 사용 경험, 사무 경험</li>
-              <li>중요도·현재 수준 측정: 업무 문서 작성, 자료 정리·데이터, 발표 구성, 업무 소통</li>
-              <li>우선순위 분석 모형: 대응표본 t검정 · Borich 요구도 · The Locus for Focus</li>
-              <li>질적 보완: 학습자·교수자 반구조화 면담 질문지 포함</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        meta: "00_Research_Plan · 2026-12-22_R001_consent_forms_v2.md",
-        title: "설명문 및 동의서 초안 (v2)",
-        html: `
-          <p>IRB 심의 준비를 염두에 두고 작성한 <strong>연구 참여 설명문 및 동의서 초안</strong>입니다.</p>
-          <div class="modal-section">
-            <h4>주요 윤리·보호 원칙</h4>
-            <ul class="modal-list">
-              <li>자발적 참여 및 중도 철회 자유, 수강·평가상 불이익 없음 명시</li>
-              <li>면담 자료의 AI 전사·분석에 대해 <strong>각각 선택 동의</strong> 적용</li>
-              <li>개인정보 및 회사 내부 자료 입력 금지, 가명 처리 후 분석</li>
-              <li>원자료는 비공개 로컬 폴더(<code>private/</code>, <code>raw_data/</code>)에만 보관</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        meta: "02_Daily_Reports · literature_report_v1 & v2",
-        title: "1·2차 문헌 조사 보고서",
-        html: `
-          <p>AI 활용 교육의 긍정적 효과와 한계를 균형 있게 분석한 두 차례 문헌 조사 보고서입니다.</p>
-          <div class="modal-section">
-            <h4>조사 현황</h4>
-            <ul class="modal-list">
-              <li><strong>1차 조사 (v1):</strong> 최신 해외·국내 문헌 10편 + 기초 문헌 2편 선정 및 서지 대조</li>
-              <li><strong>2차 국내 보완 조사 (v2):</strong> KCI 등재 국내 문헌 14편 추가 검토 (초록 확인)</li>
-              <li><strong>핵심 시사점:</strong> AI 사용 여부보다 <strong>어떻게 설계·활용하느냐</strong>가 학습 전이를 좌우함</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        meta: "06_References · 2026-12-22_R001_reference_list_v3.md",
-        title: "인용 문헌 목록 (v3)",
-        html: `
-          <p>연구 계획서 v8에 반영된 <strong>핵심 인용 문헌 15편</strong>을 정리한 서지 목록입니다.</p>
-          <div class="modal-section">
-            <h4>주요 문헌 예시</h4>
-            <ul class="modal-list">
-              <li>Lira et al. (2026, arXiv†) — AI 피드백 연습과 글쓰기 역량 향상</li>
-              <li>Wiles et al. (2026, <em>Nature Human Behaviour</em>) — 지식근로자 AI 활용과 학습 전이</li>
-              <li>Fan et al. (2025, <em>BJET</em>) — 메타인지적 나태함 경고</li>
-              <li>심희수·박인우 (2025) — 생성형 AI 피드백 학습 효과 메타분석</li>
-              <li>김명랑·윤초롱 (2026) · 조재형 (2026) — 성인학습자 디지털 역량과 AI 의존 사례</li>
-              <li>조대연 (2009) · 오승국 외 (2014) — 교육 요구 우선순위 분석 모형</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        meta: ".claude/agents · .claude/skills",
-        title: "4개 전문 Subagent·Skill 구성",
-        html: `
-          <p>Claude Code 기반 멀티 에이전트 연구 자동화 구조입니다.</p>
-          <div class="modal-section">
-            <h4>에이전트 역할 체계</h4>
-            <ul class="modal-list">
-              <li><strong>Research Director Agent:</strong> 연구 계획 수립, 지휘, 최종 원고 통합</li>
-              <li><strong>Research Agent:</strong> 최신 논문 검색·선별·요약 및 일일 동향 보고</li>
-              <li><strong>Introduction Agent:</strong> 연구 배경·필요성·공백·연구 문제 작성</li>
-              <li><strong>Writing Agent:</strong> 이론적 배경·연구 방법·결론 등 본론 작성</li>
-              <li><strong>Review Agent:</strong> 논리성·타당성·인용·DOI·연구 윤리 독립 검토</li>
-            </ul>
-          </div>
-        `
-      }
-    ];
-
-    document.querySelectorAll("[data-deliverable]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = deliverables[Number(btn.dataset.deliverable)];
-        if (!item) return;
-        modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>${item.meta}</span>`;
-        modalTitle.textContent = item.title;
-        modalBody.innerHTML = item.html;
-        modal.classList.add("open");
-        document.body.style.overflow = "hidden";
-      });
-    });
 
     // Reading progress bar
     const progressBar = document.getElementById("progressBar");
@@ -2660,153 +2657,6 @@
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
     }
 
-    // Interactive Research Timeline (v1 -> v8)
-    const timelineData = [
-      {
-        ver: "v1 · 첫 연구 아이디어 스케치",
-        agent: "Research Director",
-        desc: "성인 학습자의 디지털·사무 역량 격차를 줄이는 AI 교육 프로그램의 필요성을 처음 구조화하고, 연구 배경과 예비 가제를 세웠습니다.",
-        result: "산출: 초기 문제의식 · 연구 방향 메모"
-      },
-      {
-        ver: "v2 · ‘AI로 배우는 교육’ 관점 확정",
-        agent: "Research Director",
-        desc: "AI 기술 자체를 가르치는 수업이 아니라, 사무 역량 향상을 목표로 AI를 튜터·연습 상대·피드백 도구로 활용하는 교수설계 관점을 확정했습니다.",
-        result: "산출: 핵심 정의 정리 · 교육 목표 재설정"
-      },
-      {
-        ver: "v3 · 연구 대상 일반 성인으로 확장",
-        agent: "Instructional Designer",
-        desc: "특정 직군에 한정하지 않고 평생교육에 참여하는 일반 성인 학습자 전반으로 대상을 정리해 활용 가능성과 사회적 의의를 높였습니다.",
-        result: "산출: 학습자 특성 분석 프레임"
-      },
-      {
-        ver: "v4 · 단일 프로그램 중심으로 범위 집중",
-        agent: "Research Director",
-        desc: "산만해지기 쉬운 다중 과정을 단일 핵심 프로그램으로 압축해, 한 학기·단기 특강 안에서도 실제 설계와 개발이 가능하도록 범위를 다듬었습니다.",
-        result: "산출: 프로그램 구조도 v1"
-      },
-      {
-        ver: "v5 · 4개 사무 영역 & 시범 운영 설계",
-        agent: "Instructional Designer",
-        desc: "문서 작성·데이터 정리·소통·업무 자동화의 4개 영역으로 교육 내용을 구성하고, 시범 운영(Pilot) 및 평가 절차를 구체화했습니다.",
-        result: "산출: 4개 영역 모듈 · 시범 운영안"
-      },
-      {
-        ver: "v6 · 1차 선행문헌 조사 반영",
-        agent: "Literature Reviewer",
-        desc: "해외 성인교육·AI 리터러시 문헌 12편을 우선 검토해 선행연구의 공백과 본 연구의 차별점을 논리적으로 보강했습니다.",
-        result: "산출: 1차 문헌 조사 보고서"
-      },
-      {
-        ver: "v7 · 핵심 연구 문제(RQ1~4) 확정",
-        agent: "Ethics & Quality Reviewer",
-        desc: "요구 분석·프로그램 설계·시범 운영·효과성 검증을 잇는 4개의 연구 문제(RQ1~RQ4)를 확정하고, 요구 조사 도구 v4와 동의서 v2 초안을 마련했습니다.",
-        result: "산출: RQ1~4 · 요구 조사 도구 v4 · 동의서 v2"
-      },
-      {
-        ver: "v8 · 국내 KCI 문헌 14편 최종 보완",
-        agent: "Literature Reviewer",
-        desc: "국내 KCI 등재 논문 14편을 추가 반영해 총 26편의 국내외 문헌 근거를 갖추고, 한국 평생교육 현장에 맞는 연구계획서 v8을 완성했습니다.",
-        result: "산출: 연구 계획서 v8 · 인용 문헌 목록 v3 (26편)"
-      }
-    ];
-
-    const stepBtns = document.querySelectorAll(".step-btn");
-    const progressFill = document.getElementById("timelineProgressFill");
-    const timelineVer = document.getElementById("timelineVer");
-    const timelineAgent = document.getElementById("timelineAgent");
-    const timelineDesc = document.getElementById("timelineDesc");
-    const timelineResult = document.getElementById("timelineResult");
-    const timelineCounter = document.getElementById("timelineCounter");
-    const timelinePlayBtn = document.getElementById("timelinePlayBtn");
-
-    let currentStep = 0;
-    let playTimer = null;
-
-    function renderStep(idx) {
-      currentStep = idx;
-      const item = timelineData[idx];
-      if (!item) return;
-      stepBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
-      if (progressFill) progressFill.style.width = (((idx + 1) / timelineData.length) * 100) + "%";
-      if (timelineVer) timelineVer.textContent = item.ver;
-      if (timelineAgent) timelineAgent.textContent = item.agent;
-      if (timelineDesc) timelineDesc.textContent = item.desc;
-      if (timelineResult) timelineResult.textContent = item.result;
-      if (timelineCounter) timelineCounter.textContent = `${idx + 1} / ${timelineData.length} 단계`;
-    }
-
-    stepBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (playTimer) {
-          clearInterval(playTimer);
-          playTimer = null;
-          if (timelinePlayBtn) timelinePlayBtn.textContent = "▶ v1→v8 자동 재생";
-        }
-        renderStep(Number(btn.dataset.step));
-      });
-    });
-
-    if (timelinePlayBtn) {
-      timelinePlayBtn.addEventListener("click", () => {
-        if (playTimer) {
-          clearInterval(playTimer);
-          playTimer = null;
-          timelinePlayBtn.textContent = "▶ v1→v8 자동 재생";
-          return;
-        }
-        let next = currentStep >= timelineData.length - 1 ? 0 : currentStep;
-        renderStep(next);
-        timelinePlayBtn.textContent = "⏸ 재생 일시정지";
-        playTimer = setInterval(() => {
-          next++;
-          if (next >= timelineData.length) {
-            clearInterval(playTimer);
-            playTimer = null;
-            timelinePlayBtn.textContent = "▶ 다시 재생";
-            return;
-          }
-          renderStep(next);
-        }, 1800);
-      });
-    }
-
-    // Multi-Agent Experience Simulator
-    const agentSimData = [
-      {
-        label: "Research Director 응답 시뮬레이션",
-        text: "“이번 주제의 핵심은 ‘AI 기능 암기’가 아니라 ‘성인 학습자의 실제 사무 역량 향상’입니다. v2에서 AI를 튜터·피드백 도구로 정의해 연구 초점을 고정하겠습니다.”"
-      },
-      {
-        label: "Literature Reviewer 응답 시뮬레이션",
-        text: "“1차 해외 문헌 12편에 국내 KCI 문헌 14편을 더해 총 26편을 교차 검증했습니다. 한국 평생교육 현장의 수준별 편차와 4주 이상 운영 필요성이 핵심 근거로 도출되었습니다.”"
-      },
-      {
-        label: "Instructional Designer 응답 시뮬레이션",
-        text: "“ADDIE 5단계에 맞춰 ‘학습자 먼저 시도 → AI 피드백 → 판단·수정 → 교수자 확인’의 4단계 학습 루프를 설계하고, 요구 조사 도구 v4 문항에 반영했습니다.”"
-      },
-      {
-        label: "Ethics & Quality Reviewer 응답 시뮬레이션",
-        text: "“연구 참여자의 자율성, 개인정보 비식별화, AI 생성 결과 검증 책임을 설명문·동의서 초안 v2에 명시했습니다. 비공개 원본 저장소는 공개 요약본과 분리해 보호합니다.”"
-      }
-    ];
-
-    const agentCards = document.querySelectorAll(".agent-card");
-    const agentOutputLabel = document.getElementById("agentOutputLabel");
-    const agentOutputText = document.getElementById("agentOutputText");
-
-    agentCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const idx = Number(card.dataset.agent);
-        const sim = agentSimData[idx];
-        if (!sim) return;
-        agentCards.forEach((c, i) => c.classList.toggle("active", i === idx));
-        if (agentOutputLabel) agentOutputLabel.textContent = sim.label;
-        if (agentOutputText) agentOutputText.textContent = sim.text;
-      });
-    });
-
     // Archive Shelf Modal Data (3 interactive shelves)
     const shelfData = [
       {
@@ -2816,7 +2666,7 @@
           <div class="modal-section">
             <h4>01. AI를 배우는 것이 아니라, AI로 배우는 일</h4>
             <p>2026.12.22 · 연구 메모</p>
-            <p>기능을 암기하는 수업은 금방 낡지만, 스스로 질문하고 AI의 피드백을 판단·수정해 보는 연습은 어떤 도구가 바뀌어도 남습니다. 오늘 R001 연구계획서 v2에서 붙잡은 핵심 문장입니다.</p>
+            <p>기능을 암기하는 수업은 금방 낡지만, 스스로 질문하고 AI의 피드백을 판단·수정해 보는 연습은 어떤 도구가 바뀌어도 남습니다. AI 활용 교육에서 오래 붙잡고 있는 핵심 문장입니다.</p>
           </div>
           <div class="modal-section">
             <h4>02. 사진 한 장에서 홈페이지 하나가 태어나는 순간</h4>
@@ -2837,17 +2687,17 @@
           <div class="modal-section">
             <h4>01. Deepthinking 개인 홈페이지 &amp; GitHub Pages 배포</h4>
             <p>상태: 공개 운영 중 · <a href="https://thinking-sys.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">thinking-sys.github.io</a></p>
-            <p>영국식 정원 테마, 소년·소녀 피크닉 배너, 낮·밤 반딧불 모드 전환, 꽃잎 클릭 효과, 정원 사운드스케이프까지 직접 결합한 인터랙티브 개인 공간입니다.</p>
+            <p>영국식 정원 테마, 계절의 정원 배너, 낮·밤 반딧불 모드 전환, 꽃잎 클릭 효과, 정원 사운드스케이프까지 직접 결합한 인터랙티브 개인 공간입니다.</p>
           </div>
           <div class="modal-section">
             <h4>02. AI_Research_Lab · R001 (v1 → v8) 멀티 에이전트 연구 시스템</h4>
-            <p>상태: 공개 요약본 수록 (비공개 원본 저장소 보호)</p>
-            <p>Research Director와 4개 전문 Subagent를 활용해 연구계획서 v8, 요구 조사 도구 v4, 동의서 초안 v2, 국내외 26편 문헌 보고서까지 단계별로 산출했습니다.</p>
+            <p>상태: 비공개 보호 중 (암호 입력 후 열람)</p>
+            <p>성인 평생교육 · AI 활용 교수설계 주제의 멀티 에이전트 연구 프로젝트입니다. 세부 내용과 결과물은 위 연구 아카이브에서 암호를 입력해 확인할 수 있습니다.</p>
           </div>
           <div class="modal-section">
             <h4>03. 실시간 AI 연구 과정 타임라인 &amp; 에이전트 체험 UI</h4>
-            <p>상태: 본 페이지 아카이브 섹션 탑재</p>
-            <p>정적인 문서를 넘어 방문자가 직접 v1→v8 자동 재생과 에이전트 역할 시뮬레이션을 눌러 볼 수 있도록 구현한 인터랙티브 실험입니다.</p>
+            <p>상태: 비공개 아카이브 잠금 해제 시 이용 가능</p>
+            <p>암호를 입력하면 연구 과정 타임라인과 에이전트 역할 시뮬레이션을 인터랙티브로 체험할 수 있습니다.</p>
           </div>
         `
       },
@@ -2862,8 +2712,7 @@
           </div>
           <div class="modal-section">
             <h4>02. AI 활용 교육 &amp; 업무혁신 인사이트</h4>
-            <p>참고 자료: <a href="https://seunghui.com/" target="_blank" rel="noopener noreferrer" style="color:var(--sage); font-weight:600;">차승희 교수님 공식 홈페이지</a></p>
-            <p>오늘 특강에서 배운 실습 중심 AI 활용 아이디어와, 실제 결과물로 바로 연결하는 워크플로우를 계속 수집하고 있습니다.</p>
+            <p>실습 중심 AI 활용 아이디어와, 실제 결과물로 바로 연결하는 워크플로우를 계속 수집하고 있습니다.</p>
           </div>
           <div class="modal-section">
             <h4>03. 앞으로 채워 갈 독서·전시 서가</h4>
@@ -3109,6 +2958,243 @@
     });
 
     renderNews();
+
+    /* ── Encrypted Private Research Archive (AES-256-GCM + PBKDF2) ── */
+    const RESEARCH_ARCHIVE_ENC = {"alg": "AES-256-GCM", "kdf": "PBKDF2-SHA256", "iter": 200000, "salt": "2JWrCT8w6TOH3QMDI/lSDw==", "iv": "6mj0v0jVMp9Ms40a", "ct": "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"};
+
+    const researchLockedCard = document.getElementById("researchLockedCard");
+    const researchUnlockedMount = document.getElementById("researchUnlockedMount");
+    const openArchiveLockBtn = document.getElementById("openArchiveLockBtn");
+    const pwModalBackdrop = document.getElementById("pwModalBackdrop");
+    const pwUnlockForm = document.getElementById("pwUnlockForm");
+    const pwInput = document.getElementById("pwInput");
+    const pwToggleBtn = document.getElementById("pwToggleBtn");
+    const pwError = document.getElementById("pwError");
+    const pwCancelBtn = document.getElementById("pwCancelBtn");
+    const pwSubmitBtn = document.getElementById("pwSubmitBtn");
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function openPwModal() {
+      if (!pwModalBackdrop) return;
+      pwError.textContent = "";
+      pwInput.value = "";
+      pwInput.type = "password";
+      if (pwToggleBtn) pwToggleBtn.textContent = "보기";
+      pwModalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => pwInput.focus(), 60);
+    }
+
+    function closePwModal() {
+      if (!pwModalBackdrop) return;
+      pwModalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    if (researchLockedCard) {
+      researchLockedCard.addEventListener("click", openPwModal);
+      researchLockedCard.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPwModal();
+        }
+      });
+    }
+    if (openArchiveLockBtn) {
+      openArchiveLockBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPwModal();
+      });
+    }
+    if (pwCancelBtn) pwCancelBtn.addEventListener("click", closePwModal);
+    if (pwModalBackdrop) {
+      pwModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === pwModalBackdrop) closePwModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && pwModalBackdrop && pwModalBackdrop.classList.contains("open")) closePwModal();
+    });
+    if (pwToggleBtn) {
+      pwToggleBtn.addEventListener("click", () => {
+        const show = pwInput.type === "password";
+        pwInput.type = show ? "text" : "password";
+        pwToggleBtn.textContent = show ? "숨김" : "보기";
+      });
+    }
+
+    function bindUnlockedArchive(payload) {
+      const deliverables = new Function(`return (${payload.deliverablesJs});`)();
+      const timelineData = new Function(`return (${payload.timelineDataJs});`)();
+      const agentSimData = new Function(`return (${payload.agentSimDataJs});`)();
+
+      const openPlanBtn = document.getElementById("openPlanModal");
+      if (openPlanBtn) {
+        openPlanBtn.addEventListener("click", () => {
+          modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>${payload.planModalMeta}</span>`;
+          modalTitle.textContent = payload.planModalTitle;
+          modalBody.innerHTML = payload.planModalBody;
+          modal.classList.add("open");
+          document.body.style.overflow = "hidden";
+        });
+      }
+
+      researchUnlockedMount.querySelectorAll("[data-deliverable]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = deliverables[Number(btn.dataset.deliverable)];
+          if (!item) return;
+          modalMeta.innerHTML = `<span class="note-dot" style="background:#4a634d"></span><span>${item.meta}</span>`;
+          modalTitle.textContent = item.title;
+          modalBody.innerHTML = item.html;
+          modal.classList.add("open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      const stepBtns = researchUnlockedMount.querySelectorAll(".step-btn");
+      const progressFill = document.getElementById("timelineProgressFill");
+      const timelineVer = document.getElementById("timelineVer");
+      const timelineAgent = document.getElementById("timelineAgent");
+      const timelineDesc = document.getElementById("timelineDesc");
+      const timelineResult = document.getElementById("timelineResult");
+      const timelineCounter = document.getElementById("timelineCounter");
+      const timelinePlayBtn = document.getElementById("timelinePlayBtn");
+      let currentStep = 0;
+      let playTimer = null;
+
+      function renderStep(idx) {
+        currentStep = idx;
+        const item = timelineData[idx];
+        if (!item) return;
+        stepBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+        if (progressFill) progressFill.style.width = (((idx + 1) / timelineData.length) * 100) + "%";
+        if (timelineVer) timelineVer.textContent = item.ver;
+        if (timelineAgent) timelineAgent.textContent = item.agent;
+        if (timelineDesc) timelineDesc.textContent = item.desc;
+        if (timelineResult) timelineResult.textContent = item.result;
+        if (timelineCounter) timelineCounter.textContent = `${idx + 1} / ${timelineData.length} 단계`;
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (playTimer) {
+            clearInterval(playTimer);
+            playTimer = null;
+            if (timelinePlayBtn) timelinePlayBtn.textContent = "▶ v1→v8 자동 재생";
+          }
+          renderStep(Number(btn.dataset.step));
+        });
+      });
+
+      if (timelinePlayBtn) {
+        timelinePlayBtn.addEventListener("click", () => {
+          if (playTimer) {
+            clearInterval(playTimer);
+            playTimer = null;
+            timelinePlayBtn.textContent = "▶ v1→v8 자동 재생";
+            return;
+          }
+          let next = currentStep >= timelineData.length - 1 ? 0 : currentStep;
+          renderStep(next);
+          timelinePlayBtn.textContent = "⏸ 재생 일시정지";
+          playTimer = setInterval(() => {
+            next++;
+            if (next >= timelineData.length) {
+              clearInterval(playTimer);
+              playTimer = null;
+              timelinePlayBtn.textContent = "▶ 다시 재생";
+              return;
+            }
+            renderStep(next);
+          }, 1800);
+        });
+      }
+
+      const agentCards = researchUnlockedMount.querySelectorAll(".agent-card");
+      const agentOutputLabel = document.getElementById("agentOutputLabel");
+      const agentOutputText = document.getElementById("agentOutputText");
+      agentCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const sim = agentSimData[Number(card.dataset.agent)];
+          if (!sim) return;
+          agentCards.forEach((c, i) => c.classList.toggle("active", i === Number(card.dataset.agent)));
+          if (agentOutputLabel) agentOutputLabel.textContent = sim.label;
+          if (agentOutputText) agentOutputText.textContent = sim.text;
+        });
+      });
+
+      const lockAgainBtn = document.getElementById("lockAgainBtn");
+      if (lockAgainBtn) {
+        lockAgainBtn.addEventListener("click", () => {
+          if (playTimer) clearInterval(playTimer);
+          researchUnlockedMount.innerHTML = "";
+          researchUnlockedMount.hidden = true;
+          researchLockedCard.hidden = false;
+        });
+      }
+    }
+
+    async function decryptResearchArchive(password) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("NO_SUBTLE_CRYPTO");
+      }
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64ToBytes(RESEARCH_ARCHIVE_ENC.salt), iterations: RESEARCH_ARCHIVE_ENC.iter, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(RESEARCH_ARCHIVE_ENC.iv) },
+        aesKey,
+        b64ToBytes(RESEARCH_ARCHIVE_ENC.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    if (pwUnlockForm) {
+      pwUnlockForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const password = pwInput.value;
+        if (!password) return;
+        pwError.textContent = "";
+        pwSubmitBtn.disabled = true;
+        pwSubmitBtn.textContent = "확인 중...";
+        try {
+          const payload = await decryptResearchArchive(password);
+          researchUnlockedMount.innerHTML = `
+            <div class="unlock-bar">
+              <span>🔓 비공개 연구 아카이브가 열렸습니다. (새로고침 시 자동 잠금)</span>
+              <button class="lock-again-btn" type="button" id="lockAgainBtn">🔒 다시 잠그기</button>
+            </div>
+            ${payload.researchFeatureHtml}
+          `;
+          researchLockedCard.hidden = true;
+          researchUnlockedMount.hidden = false;
+          closePwModal();
+          bindUnlockedArchive(payload);
+          researchUnlockedMount.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (err) {
+          if (err && err.message === "NO_SUBTLE_CRYPTO") {
+            pwError.textContent = "이 환경에서는 암호 해제를 지원하지 않습니다. 웹 브라우저에서 열어 주세요.";
+          } else {
+            pwError.textContent = "암호가 올바르지 않습니다. 다시 확인해 주세요.";
+          }
+        } finally {
+          pwSubmitBtn.disabled = false;
+          pwSubmitBtn.textContent = "열람하기";
+        }
+      });
+    }
   </script>
 </body>
 </html>
